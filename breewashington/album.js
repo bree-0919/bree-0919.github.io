@@ -15,6 +15,11 @@ class Album extends HTMLElement {
  button:hover,button[aria-current=true]{color:#ffcb99;background:#ffc07b12}
  button:focus-visible{outline:2px solid #ffcd9c}
  b,time{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:#b9cbe8}
+ :host([fall]){background:linear-gradient(145deg,#91441f,#552813);color:#fff7ea}
+ :host([fall]) :is(b,time,small){color:#ffe1b9}
+ :host([fall]) button:is(:hover,[aria-current=true]){color:#fff4ce;background:#ffbe752b}
+ :host([fall]) audio{color-scheme:light;background:#ffdfb4;border-radius:28px}
+ :host([fall]) audio::-webkit-media-controls-panel{background:#ffdfb4}
  </style><small>${tracks===fall?'4 tracks · pop jazz':'9 tracks · trap honky tonk'}</small><strong aria-live="polite"></strong><audio controls preload="none"></audio><div role="group" aria-label="Album tracks">${tracks.map((t,i)=>'<button type="button"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t.title+'</span><time>'+t.time+'</time></button>').join('')}</div><div role="status"></div>`;
  const audio=this.audio=root.querySelector('audio'),buttons=[...root.querySelectorAll('button')],status=root.querySelector('[role=status]');
  let index=0;
