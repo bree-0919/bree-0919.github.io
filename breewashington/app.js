@@ -100,8 +100,13 @@ function cameraTo(key,animate=true){
   Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:baseLeft+'px',top:baseTop+'px',margin:'0'});
   const p=places[key],scale=w<650?2.35:2.15;
   const compactPortrait=w<=1100&&h>w;
-  const tx=(compactPortrait?w*.5:w*.31)-baseLeft-p.x*baseWidth*scale;
-  const ty=h*(compactPortrait?.27:.51)-baseTop-mapWorldY(p.y*725)*scale;
+  let tx=(compactPortrait?w*.5:w*.31)-baseLeft-p.x*baseWidth*scale;
+  let ty=h*(compactPortrait?.27:.51)-baseTop-mapWorldY(p.y*725)*scale;
+  // Keep the right-hand artwork behind the entire panel in landscape.
+  if(w>h && (key==='music'||key==='digital')){
+   tx=Math.max(tx,w+2-baseLeft-baseWidth*scale);
+   ty=Math.max(ty,h+2-baseTop-baseHeight*scale);
+  }
   return transitionBoard(oldRect,`translate(${tx}px,${ty}px) scale(${scale})`,animate);
  }
  const contentW=Math.max(w,baseWidth*manualZoom),contentH=Math.max(h,h*manualZoom);
