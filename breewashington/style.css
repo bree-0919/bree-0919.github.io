@@ -401,3 +401,14 @@ html,body{background:#091d27}
 @media(max-width:650px){.work-grid{grid-template-columns:1fr;gap:18px}.work-card h3{font-size:24px}.work-meta{font-size:13px}.work-card-copy>p:not(.work-meta){font-size:16px}}
 
 .work-card-main:has(img[src^="cover"]) figure,.index-card:has(img[src^="cover"]) img{aspect-ratio:1!important;height:auto!important} .work-card-main img[src^="cover"]{object-fit:contain!important}
+.focus-gallery{margin:20px 0;display:grid;gap:20px}
+.focus-entry{background:#f9fbffce;border:1px solid #ffffffc9;border-radius:15px;overflow:hidden;box-shadow:0 5px 18px #17284a12;min-width:0}
+.focus-entry a{display:block;text-decoration:none;color:#182944;text-shadow:none}
+.focus-entry a:hover h3,.focus-entry a:focus-visible h3{color:#365da0;text-decoration:underline}
+.focus-entry a:focus-visible{outline:3px solid #365da0;outline-offset:-4px}
+.focus-entry img{display:block;width:100%;height:auto}
+.mini-covers{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.focus-meta{display:block;margin:15px 16px 6px;font:600 12px/1.45 system-ui;color:#476080}
+#panel .focus-entry h3{font:normal 23px/1.18 Georgia,serif;margin:0 16px 9px;color:inherit}
+#panel .focus-entry p{font:15px/1.5 system-ui;color:#354962;margin:0;padding:0 16px 16px}
+.focus-entry audio{display:block;width:calc(100% - 24px);margin:0 12px 14px}
