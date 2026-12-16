@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+<defs>
+<radialGradient id="sky"><stop stop-color="#48598b"/><stop offset="1" stop-color="#101831"/></radialGradient>
+<linearGradient id="paper" x2="0.35" y2="1"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#bdbcea"/></linearGradient>
+<linearGradient id="ink"><stop stop-color="#83e8e3"/><stop offset="1" stop-color="#f3b7e6"/></linearGradient>
+<pattern id="stars" width="213" height="137" patternUnits="userSpaceOnUse"><circle cx="19" cy="92" r="1.6" fill="#e6f1ff"/><circle cx="141" cy="28" r="2" fill="#fff0ce"/><circle cx="83" cy="67" r="1" fill="#fff"/></pattern>
+<path id="page" d="M480 492Q402 426 207 438L223 304Q397 288 480 366Z"/>
+<path id="star" d="M0-25Q2-2 21 0Q2 2 0 25Q-2 2-21 0Q-2-2 0-25" fill="#fff5d6"/>
+</defs>
+<rect width="960" height="600" fill="url(#sky)"/><rect width="960" height="600" fill="url(#stars)"/>
+<g fill="none" stroke="#a3c6ed" opacity=".53"><circle cx="480" cy="300" r="253"/><circle cx="480" cy="300" r="264"/><ellipse cx="480" cy="300" rx="438" ry="110" transform="rotate(-17 480 300)"/></g>
+<g fill="#192344" stroke="#9ad9ea" stroke-width="4"><use href="#page" transform="translate(0 23)"/><use href="#page" transform="translate(960 23) scale(-1 1)"/></g>
+<g fill="url(#paper)" stroke="#fff4cf" stroke-width="3"><use href="#page"/><use href="#page" transform="translate(960 0) scale(-1 1)"/><path d="M480 492Q421 409 270 394V258Q411 262 480 366Q550 262 690 258V394Q539 409 480 492"/></g>
+<path d="M480 365V492" stroke="#7879b5" stroke-width="3"/>
+<g stroke="url(#ink)" stroke-width="8" fill="none" stroke-linecap="round"><path d="M422 93C422 204 538 197 538 301M538 93C538 204 422 197 422 301"/><path d="M425 112H535M435 140H525M455 168H505M454 224H506M436 252H524M425 280H535" stroke-width="4"/></g>
+<use href="#star" x="335" y="175"/><use href="#star" x="623" y="216"/><use href="#star" x="774" y="112"/><use href="#star" x="170" y="465"/>
+</svg>
