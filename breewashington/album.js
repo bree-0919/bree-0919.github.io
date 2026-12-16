@@ -13,7 +13,7 @@ class Album extends HTMLElement {
  button:hover,button[aria-current=true]{color:#ffcb99;background:#ffc07b12}
  button:focus-visible{outline:2px solid #ffcd9c}
  b,time{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:#b9cbe8}
- </style><small>9 tracks · trap honky-tonk build</small><strong aria-live="polite"></strong><audio controls preload="none"></audio><div role="group" aria-label="Album tracks">${tracks.map((t,i)=>'<button type="button"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t.title+'</span><time>'+t.time+'</time></button>').join('')}</div><div role="status"></div>`;
+ </style><small>9 tracks · trap honky tonk</small><strong aria-live="polite"></strong><audio controls preload="none"></audio><div role="group" aria-label="Album tracks">${tracks.map((t,i)=>'<button type="button"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+t.title+'</span><time>'+t.time+'</time></button>').join('')}</div><div role="status"></div>`;
  const audio=this.audio=root.querySelector('audio'),buttons=[...root.querySelectorAll('button')],status=root.querySelector('[role=status]');
  let index=0;
  function draw(){
