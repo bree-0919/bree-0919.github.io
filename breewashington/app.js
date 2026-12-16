@@ -43,7 +43,7 @@ const found=projects.filter(p=>p.focuses.some(f=>f!=='music')).sort((a,b)=>last.
 function about(){const {submissions,contact}=connections('music');
 const profiles=[['LinkedIn','https://www.linkedin.com/in/bree-washington/'],['Instagram','https://www.instagram.com/themultiversemom/'],['TikTok','https://www.tiktok.com/@themultiversemom'],['Facebook','https://www.facebook.com/bree.washington1'],['The Multiverse Mom · Spotify','https://open.spotify.com/artist/1H8w5NXw9XU7cIP9Oi7fWP'],['neurocloudy · Spotify','https://open.spotify.com/artist/6jFRCrz0WOQseFuWKg37Ne']];
 const links=profiles.map(([label,url])=>`<a style="display:inline-block;padding:10px 0;text-decoration:underline;color:#24436b" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
-currentCategory='about';show(`<p class="eyebrow" style="text-align:center">the girl behind the multiverse mom</p><h2 id="panel-title" style="text-align:center">bree washington</h2><div class="about-editorial"><figure class="bree-portrait"><img src="bree-washington-portrait.jpeg" alt="Portrait supplied by Bree Washington" width="1284" height="2282"></figure><div><p class="approved-intro">I study how people shape their surroundings and how those surroundings shape the way we think. I’m especially curious about consciousness, 4E cognition, and how we learn to use AI.</p><p class="approved-intro">At Washington State University’s ECHO Lab, I work as a research assistant under Dr. Lisa Michelle Colón. I analyze qualitative data, study historical records, and synthesize research. I’m a co-author on a submitted manuscript about Puerto Rican experiences with asthma, including how environments and life transitions relate to health.</p><section aria-label="Creative work" style="border-top:1px solid #20304940;margin-top:24px;padding-top:8px"><p class="approved-intro">I write songs as The Multiverse Mom, release music as neurocloudy, and build interactive spaces like this one. I created an AI twin in my own likeness to represent me across my music and social media.</p><p class="approved-intro">I started experimenting with AI to see what I could make. Now I use it across my work. I’m good at putting what I hear or see in my head into words, down to how I want a singer to deliver a single line.</p><p class="approved-intro">I work in junior A&amp;R as a music scout for FROMM Consulting, Voyager Sync Publishing, and Emerald Order.</p></section><p><strong>Bookings, creative collaborations, and professional inquiries</strong><br><a style="overflow-wrap:anywhere;color:#24436b;text-decoration:underline;text-underline-offset:3px" href="mailto:themultiversemom@gmail.com">themultiversemom@gmail.com</a></p></div></div><nav aria-label="Social and music profiles" style="display:flex;gap:0 18px;flex-wrap:wrap;margin:18px 0">${links}</nav>${submissions.slice(submissions.indexOf('<details'))}${contact}`)}
+currentCategory='about';show(`<p class="eyebrow" style="text-align:center">the girl behind the multiverse mom</p><h2 id="panel-title" style="text-align:center">bree washington</h2><div class="about-editorial"><figure class="bree-portrait"><img src="bree-washington-portrait.jpeg" alt="Portrait supplied by Bree Washington" width="1284" height="2282"></figure><div><p class="approved-intro">I study how people shape their surroundings and how those surroundings shape the way we think. I’m especially curious about consciousness, 4E cognition, and how we learn to use AI.</p><p class="approved-intro">At Washington State University’s ECHO Lab, I work as a research assistant under Dr. Lisa Michelle Colón. I analyze qualitative data, study historical records, and synthesize research. I’m a co-author on a submitted manuscript about Puerto Rican experiences with asthma, including how environments and life transitions relate to health.</p><section aria-label="Creative work" style="border-top:1px solid #20304940;margin-top:24px;padding-top:8px"><p class="approved-intro">I write songs as The Multiverse Mom, release music as neurocloudy, and build interactive spaces like this one. I created an AI twin in my own likeness to represent me across my music and social media.</p><p class="approved-intro">Before I started working with AI, I’d wear myself out trying to bring an idea to life and still feel it wasn’t quite right. Now I use AI across my work. It doesn’t always save time. What I’ve learned is how to describe exactly what I want, listen to what comes back, and refine it until it matches what I imagined.</p><p class="approved-intro">I work in junior A&amp;R as a music scout for FROMM Consulting, Voyager Sync Publishing, and Emerald Order.</p></section><p><strong>Bookings, creative collaborations, and professional inquiries</strong><br><a style="overflow-wrap:anywhere;color:#24436b;text-decoration:underline;text-underline-offset:3px" href="mailto:themultiversemom@gmail.com">themultiversemom@gmail.com</a></p></div></div><nav aria-label="Social and music profiles" style="display:flex;gap:0 18px;flex-wrap:wrap;margin:18px 0">${links}</nav>${submissions.slice(submissions.indexOf('<details'))}${contact}`)}
 document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>travelTo(b.dataset.category));$('#about').onclick=about;$('#board-about').onclick=()=>travelTo('about');$('#archive').onclick=archive;$('#back').onclick=()=>currentCategory&&categories[currentCategory]?category(currentCategory):archive();$('#close').onclick=()=>exitFocus(true);panel.addEventListener('close',()=>{document.documentElement.classList.remove('portfolio-view','view-open');landscape.inert=false;if(!switchingDestination){returnWorld(overviewOnClose);overviewOnClose=false;const compact=landscape.clientWidth<=1100&&landscape.clientHeight>landscape.clientWidth;(compact?$('#explore-menu'):returnFocus)?.focus({preventScroll:true})}});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;try{paused=paused||localStorage.getItem('bree-still')==='true'}catch{}function applyMotion(){document.documentElement.classList.toggle('paused',paused);$('#motion').textContent=paused?'Enable motion':'Reduce motion';$('#motion').setAttribute('aria-pressed',String(paused))}$('#motion').onclick=()=>{paused=!paused;try{localStorage.setItem('bree-still',String(paused))}catch{}applyMotion()};reduced.addEventListener('change',e=>{if(e.matches){paused=true;applyMotion()}});applyMotion();
 const projectsReady=fetch('projects.json?v=records45').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{projects=p}).catch(()=>{$('#load-status').textContent='Project collection could not load. Please refresh.'});
@@ -86,7 +86,16 @@ function transitionBoard(oldRect,next,animate){
  if(animate&&!paused&&!reduced.matches){cameraAnimation=board.animate([{transform:from},{transform:next}],{duration:950,easing:'cubic-bezier(.22,.65,.18,1)'});return cameraAnimation.finished.catch(()=>{})}
  return Promise.resolve();
 }
+let detailImage;
+function sharpenBoard(){
+ if(detailImage)return;
+ const image=detailImage=new Image();
+ image.onload=()=>board.querySelectorAll('.art-upper img,.art-lower img').forEach(img=>img.src=image.src);
+ image.onerror=()=>{detailImage=null};
+ image.src='world-zoom.webp';
+}
 function cameraTo(key,animate=true){
+ if(key||manualZoom>1)sharpenBoard();
  const oldRect=board.getBoundingClientRect();
  const oldW=Math.max(landscape.clientWidth,space.offsetWidth),oldH=Math.max(landscape.clientHeight,space.offsetHeight);
  const centerX=(landscape.scrollLeft+landscape.clientWidth/2)/oldW;
@@ -134,7 +143,7 @@ function clampPortrait(){
  p.y=Math.max(0,Math.min((p.h+p.pad)*p.z-p.h,p.y));
 }
 function portraitTransform(){const p=portraitPose;return `translate(${-p.x}px,${(p.h+p.pad-baseHeight)*p.z-p.y}px) scale(${p.z})`}
-function renderPortraitDrag(){
+function renderPortraitDrag(){if(manualZoom>1)sharpenBoard();
  clampPortrait();cameraAnimation?.cancel();board.style.transform=portraitTransform();updateZoomControls();
 }
 function portraitCamera(key,oldRect,animate,w,h){
@@ -194,7 +203,8 @@ window.addEventListener('resize',scheduleLayout);
 window.visualViewport?.addEventListener('resize',()=>{if(!isPortraitWorld()&&window.visualViewport.scale===1)scheduleLayout()});
 // Mobile browsers may restore nested scrolling after navigation or rotation.
 // A fresh landing always owns its camera position; deliberate zoom remains local.
-window.addEventListener('pageshow',()=>{
+window.addEventListener('pageshow',event=>{
+ if(!event.persisted)return;
  portraitReset=true;autoFramed=true;manualZoom=1;renderedZoom=1;
  if(panel.open){switchingDestination=true;panel.close();requestAnimationFrame(()=>switchingDestination=false)}
  destination=null;document.documentElement.classList.remove('at-destination');$('#return-world').hidden=true;
@@ -259,4 +269,10 @@ landscape.addEventListener('keydown',e=>{
  e.preventDefault();autoFramed=false;const amount=Math.max(50,Math.min(180,landscape.clientWidth*.14));
  if(isPortraitWorld()&&portraitPose){portraitPose.x+=e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0;portraitPose.y+=e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0;renderPortraitDrag();return}
  landscape.scrollBy({left:e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0,top:e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0,behavior:'instant'});
+});
+
+layoutBoard();
+projectsReady.then(()=>{
+ const key=location.hash.slice(1);
+ if(['research','music','digital','portfolio','about'].includes(key)&&!panel.open&&!destination)travelTo(key==='portfolio'?'future':key)
 });
