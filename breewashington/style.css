@@ -1,0 +1,403 @@
+:root{color-scheme:dark;--bg:#090e25;--text:#f6f0ff;--muted:#bfc2df;--panel:#111831;--line:#b9a5ff35;--accent:#d8bbff;--soft:#ffffff08;--shadow:#01051b;--glow:#bc8cff}*{box-sizing:border-box}html{background:var(--bg);transition:background 1s,color 1s}body{margin:0;color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 35%,#5b32852a,transparent 65%);min-height:100svh}button,a,input,select{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}button{background:none;border:0}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.board-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.skip{position:fixed;top:-100px;background:var(--panel);z-index:20;padding:15px}.skip:focus{top:0}header{display:flex;justify-content:space-between;align-items:center;padding:27px 4%;gap:25px}.wordmark{font-family:Georgia,serif;font-size:25px;line-height:1.2;letter-spacing:-.6px}.wordmark span{display:block;font:10px/2.5 Arial,sans-serif;letter-spacing:2.5px;color:var(--muted)}.tools{display:flex;align-items:center;gap:25px}.modes{padding:4px;border:1px solid var(--line);border-radius:30px;display:flex;gap:2px;margin:0}.modes button{font-size:13px;border-radius:25px;padding:7px 13px;color:var(--muted)}.modes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}.menu-button{font-size:14px}.intro{text-align:center;padding:13px 20px 24px}.intro>p:first-child{font-size:10px;letter-spacing:2.8px;color:var(--muted)}h1{font-family:Georgia,serif;font-size:clamp(34px,4vw,57px);font-weight:400;letter-spacing:-1.4px;line-height:1.15;margin:10px 0}.invitation{font-family:Georgia,serif;font-style:italic;color:var(--muted);font-size:17px;margin:12px 0}.board-scroll{width:100%;overflow-x:auto;scrollbar-color:var(--accent) var(--bg)}.board{width:100%;min-width:850px;aspect-ratio:2168/725;position:relative;isolation:isolate;overflow:hidden;background:var(--bg)}.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 1.4s ease;pointer-events:none}.scene.night{opacity:1}.hotspot{position:absolute;border-radius:22%;transition:box-shadow .3s,background .3s;border:2px solid transparent;animation:breathe 6s ease-in-out infinite}.hotspot:hover,.hotspot:focus-visible{background:#fff3;box-shadow:0 0 28px #fff9,inset 0 0 20px #fff4;border-color:#ffe9bba6;outline:3px solid #fff;outline-offset:4px}.research{left:12%;top:1%;width:27%;height:58%}.future{left:43%;top:1%;width:17%;height:37%}.music{left:65%;top:1%;width:26%;height:48%}.digital{left:64%;top:49%;width:26%;height:41%}.home{left:41%;top:52%;width:17%;height:43%}.hotspot-tip{position:absolute;left:50%;bottom:8%;transform:translateX(-50%) translateY(8px);white-space:nowrap;border:1px solid #ffe0ae70;background:#19132ef2;color:#fff6e4;padding:7px 13px;border-radius:30px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 3px 20px #08051a80}.hotspot:hover .hotspot-tip,.hotspot:focus-visible .hotspot-tip{opacity:1;transform:translateX(-50%) translateY(0)}@keyframes breathe{50%{filter:drop-shadow(0 0 7px #fff6)}}.underboard{display:flex;justify-content:space-between;padding:13px 4%;gap:20px;color:var(--muted);font-size:12px}.underboard p{margin:0}.underboard button{font-size:12px;padding:0}#navigation{display:flex;justify-content:center;gap:18px;padding:13px 20px 24px}#navigation button{border:1px solid var(--line);border-radius:10px;padding:10px 22px;font-size:14px;background:var(--soft);transition:.2s}#navigation button:hover{border-color:var(--accent);transform:translateY(-3px)}#navigation span{color:var(--accent);margin-right:8px}footer{display:flex;justify-content:center;align-items:center;gap:24px;padding:5px 4% 25px;color:var(--muted);font-size:12px}footer p{font-family:Georgia,serif;font-style:italic;font-size:15px}footer button{padding:0;font-size:12px;text-decoration:underline;text-underline-offset:4px}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;max-width:830px;width:calc(100% - 28px);max-height:88svh;padding:28px 38px;box-shadow:0 25px 120px #0006}dialog::backdrop{background:#060b22bf;backdrop-filter:blur(12px)}.panel-top{display:flex;justify-content:space-between;position:sticky;top:-28px;background:var(--panel);padding:5px 0 18px;z-index:2}#close{margin-left:auto;font-size:14px;color:var(--muted)}#back{font-size:14px;color:var(--muted)}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:2px;color:var(--accent);margin:10px 0}h2{font-family:Georgia,serif;font-size:42px;font-weight:400;letter-spacing:-1px;line-height:1.15;margin:15px 0}dialog .lead{font-size:18px;color:var(--muted);max-width:620px}.list{margin:25px 0;display:grid;gap:0}.project{border-top:1px solid var(--line);padding:18px 0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:20px}.project:hover{color:var(--accent)}.project strong{font-size:16px;font-weight:400}.project small{font-size:11px;color:var(--muted);white-space:nowrap}.note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}.filters{display:flex;gap:12px;margin-top:25px}.filters label{flex:1;font-size:13px;color:var(--muted)}input,select{display:block;width:100%;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-top:7px}#result-count{color:var(--muted);font-size:13px}.paused *{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(min-width:1700px){main{max-width:2100px;margin:auto}.intro{padding-top:45px;padding-bottom:40px}}@media(max-width:600px){header{padding:22px 5%;gap:10px}.wordmark{font-size:20px}.wordmark span{font-size:8px;letter-spacing:1.7px}.tools{gap:12px}.modes button{padding:7px 9px;font-size:12px}.modes button span{display:none}.menu-button{font-size:12px}.intro{padding:20px 18px 25px}.intro>p:first-child{font-size:8px;letter-spacing:1.8px}.board{min-width:1000px}#navigation{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:15px 5%}#navigation button{padding:13px 10px}.underboard{font-size:11px}.underboard button{font-size:11px}footer{flex-wrap:wrap;gap:15px;padding:5px 5% 25px}footer p{width:100%;text-align:center;margin:10px 0;font-size:14px}dialog{padding:22px}h2{font-size:34px}.project{gap:10px}.project small{font-size:10px}.filters{flex-direction:column}}
+
+.swipe-hint{display:none}@media(max-width:600px){.swipe-hint{display:block;text-align:center;font-size:11px;color:var(--muted);margin:10px 0 0}}
+/* Immersive trial: the original landscape becomes the entire viewport. */
+html,body{width:100%;height:100%;overflow:hidden;background:#0a1125}body{background:none}.board-scroll{position:fixed;inset:0;height:100svh;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;cursor:grab;overscroll-behavior-x:contain}.board-scroll::-webkit-scrollbar{display:none}.board-scroll.dragging{cursor:grabbing}.board{height:100svh;width:max(100vw,299.03448svh);min-width:0;aspect-ratio:auto}.scene{height:100%;width:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}.board-scroll:before{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:linear-gradient(#03091b50,transparent 23%,transparent 76%,#03091b65)}header{position:fixed;z-index:3;top:0;left:0;right:0;pointer-events:none;padding:22px 28px;align-items:start}.wordmark,.tools{pointer-events:auto}.wordmark{background:#11162a96;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:13px;padding:12px 18px;color:#fff;box-shadow:0 6px 24px #090c2430}.wordmark span{color:#eee3ff}.tools{padding:9px 12px;background:#11162ab3;backdrop-filter:blur(18px);border:1px solid #ffffff30;border-radius:40px;gap:16px;color:#fff}.modes{border-color:#ffffff45}.modes button{color:#f5edff}.modes button[aria-pressed=true]{background:#f4e5ff;color:#342547}.menu-button{padding-right:7px}#navigation{position:fixed;z-index:3;bottom:50px;left:50%;transform:translateX(-50%);display:flex;width:max-content;gap:7px;padding:8px;background:#10182bcf;border:1px solid #ffffff4d;backdrop-filter:blur(22px);border-radius:20px;box-shadow:0 10px 40px #070b2560}#navigation button{color:#fff;background:transparent;border:1px solid transparent;border-radius:12px;padding:11px 19px;font-size:14px}#navigation button:hover{background:#ffffff1c;border-color:#ffffff66}#navigation span{color:#ffdbab}footer{position:fixed;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);padding:0;gap:22px;color:white;white-space:nowrap}footer button{font-size:12px;background:#11182bba;border-radius:20px;padding:3px 12px;text-decoration:none;border:1px solid #ffffff30;backdrop-filter:blur(15px)}.underboard{position:fixed;z-index:3;bottom:17px;left:22px;right:22px;pointer-events:none;padding:0;font-size:11px;color:white;align-items:center}.underboard>*{pointer-events:auto;background:#10182bb3;backdrop-filter:blur(15px);border:1px solid #ffffff30;padding:4px 10px!important;border-radius:20px}.underboard button{font-size:11px}.swipe-hint{display:block;position:fixed;z-index:2;bottom:132px;left:50%;transform:translateX(-50%);color:white;background:#11182ba8;border:1px solid #ffffff2e;border-radius:25px;backdrop-filter:blur(12px);padding:5px 15px;margin:0;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .4s}.swipe-hint.dismissed{opacity:0}.pan{position:fixed;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:30px;background:#11182b99;backdrop-filter:blur(12px);border:1px solid #ffffff66;color:#fff;font-size:39px;line-height:1;box-shadow:0 4px 25px #050b2440}.pan:hover{background:#343b5bd9}.pan-left{left:18px}.pan-right{right:18px}.pan:disabled{opacity:.25;cursor:default}dialog{z-index:10;box-shadow:0 20px 120px #0009}a.skip{z-index:20}body.map-dragging .hotspot{pointer-events:none}.hotspot:focus-visible{background:#ffffff26}.hotspot-tip{font-size:16px}.hotspot{animation:none}
+@media(max-width:750px){header{padding:14px;gap:8px}.wordmark{font-size:18px;padding:9px 12px}.wordmark span{font-size:7px;letter-spacing:1.3px}.tools{padding:6px 7px;gap:8px}.modes button{padding:6px 8px}.menu-button{font-size:11px;padding-right:2px}#navigation{bottom:71px;gap:3px;padding:6px;border-radius:16px;max-width:calc(100vw - 24px)}#navigation button{font-size:11px;padding:10px 9px}#navigation span{display:none}.swipe-hint{bottom:138px;font-size:11px}.underboard{bottom:14px;left:12px;right:12px;display:flex;align-items:flex-start;flex-direction:column;gap:5px}.underboard p{font-size:9px;max-width:240px}.underboard button{font-size:9px}footer{bottom:20px;left:auto;right:12px;transform:none;flex-direction:column;align-items:flex-end;gap:4px}footer button{font-size:9px;padding:2px 9px}.pan{width:34px;height:52px;font-size:30px}.pan-left{left:9px}.pan-right{right:9px}.scene{object-fit:fill}}
+
+/* Hotspots aligned to Bree’s newer creator-hub artwork. */
+.research{left:10%;top:1%;width:30%;height:53%}.future{left:44%;top:1%;width:18%;height:35%}.music{left:65%;top:1%;width:27%;height:43%}.digital{left:64%;top:44%;width:29%;height:49%}.home{left:40%;top:44%;width:19%;height:49%}
+
+/* Current portfolio artwork: warm daylight and moonlit violet. */
+:root{--hud:#171329c9;--hud-border:#dac2ff66;--hud-accent:#e2d0ff;--hud-selected:#e7d5ff;--hud-selected-text:#30213f;--panel:#171427;--accent:#dcc4ff;--line:#d1b5f93b;--muted:#c8bfd8}
+
+.wordmark,.tools,#navigation,.pan,footer button,.underboard>*,.swipe-hint{background:var(--hud);border-color:var(--hud-border);transition:background 1.4s,border-color 1.4s}
+.wordmark span,#navigation span{color:var(--hud-accent)}
+.modes button[aria-pressed=true]{background:var(--hud-selected);color:var(--hud-selected-text)}
+.hotspot:hover,.hotspot:focus-visible{border-color:var(--hud-accent);box-shadow:0 0 28px #fff5,inset 0 0 20px #fff2;background:#fff1}
+.hotspot-tip{background:var(--hud);border-color:var(--hud-border);color:#fff}
+.research{left:11%;top:14%;width:28%;height:48%}
+.future{left:41%;top:14%;width:21%;height:35%}
+.music{left:64%;top:14%;width:28%;height:42%}
+.digital{left:64%;top:56%;width:29%;height:38%}
+.home{left:39%;top:56%;width:20%;height:38%}
+
+
+/* Permanent moonlit portfolio; no time-based theme or switcher. */
+.scene.night{opacity:1;transition:none}.underboard{justify-content:flex-end}.tools{padding:9px 16px}.menu-button{padding:0 5px}@media(max-width:750px){.tools{padding:10px 14px}.underboard{align-items:flex-start}}
+
+/* Wide framing and a compact, optional navigation tray. */
+.sky-atmosphere{position:fixed;inset:-60px;background:linear-gradient(#100e2540,#100e2570),url('night-portfolio-4x.jpg') center top/cover;filter:blur(45px) brightness(.65);pointer-events:none}
+.board-scroll{z-index:1;overflow-y:auto;cursor:grab}.board-scroll:before{display:none}.board{min-width:0!important;max-width:none;min-height:0;aspect-ratio:2168/725;background:transparent;overflow:visible}.scene{object-fit:contain!important;mask-image:linear-gradient(transparent,#000 5%,#000 96%,transparent)}
+.pan{display:none}.swipe-hint{bottom:82px;background:transparent;border:0;backdrop-filter:none;text-shadow:0 2px 12px #000;font-size:12px}#pan-hint.dismissed{opacity:0}
+#explore-menu,.zoom-controls{position:fixed;z-index:4;bottom:20px;background:#171329d9;border:1px solid #dac2ff55;backdrop-filter:blur(18px);color:#f7f1ff;border-radius:28px;box-shadow:0 6px 24px #0004;font-size:14px}
+#explore-menu{left:22px;padding:11px 20px}.zoom-controls{right:22px;display:flex;align-items:center;padding:4px;gap:2px}.zoom-controls button{padding:7px 14px;min-height:36px;border-radius:25px}.zoom-controls button:hover,#explore-menu:hover{background:#423452}.zoom-controls button:disabled{opacity:.3;cursor:default}#zoom-in,#zoom-out{font-size:21px;line-height:1}#zoom-fit{font-size:12px}
+#portfolio-menu{position:fixed;z-index:5;bottom:78px;left:22px;width:280px;max-width:calc(100vw - 44px);background:#171329f2;border:1px solid #dac2ff55;border-radius:18px;backdrop-filter:blur(24px);box-shadow:0 10px 40px #0006;padding:10px}
+#portfolio-menu[hidden]{display:none!important}#navigation{position:static;transform:none;display:grid;width:100%;max-width:none;grid-template-columns:1fr;gap:3px;padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none;border-radius:0}#navigation button{text-align:left;font-size:14px;padding:11px 14px}#navigation span{display:inline}.menu-extras{display:grid;border-top:1px solid #dac2ff33;margin-top:8px;padding-top:8px}.menu-extras button{text-align:left;padding:9px 14px;color:#cfc5dc;font-size:13px;border-radius:10px}.menu-extras button:hover{background:#ffffff10}
+@media(max-width:600px){#explore-menu{left:12px;bottom:16px;padding:10px 14px;font-size:12px}.zoom-controls{right:12px;bottom:16px}.zoom-controls button{padding:5px 10px}#zoom-fit{font-size:10px}#portfolio-menu{left:12px;bottom:73px}.swipe-hint{font-size:11px;bottom:79px;max-width:calc(100vw - 24px)}}
+
+/* Detailed generated extensions, around the untouched original board. */
+.sky-atmosphere{inset:0;background:#11112a none center/cover no-repeat;filter:none}
+.scene{mask-image:none!important}.world-sky,.world-clouds{position:absolute;left:0;width:100%;max-width:none;object-fit:fill;pointer-events:none;user-select:none}.world-sky{bottom:calc(100% - 1px);height:var(--sky-height)}.world-clouds{top:calc(100% - 1px);height:var(--cloud-height)}
+
+.world-sky,.world-clouds{object-fit:cover}.world-sky{object-position:center bottom}.world-clouds{object-position:center top}
+/* Keep the approach path aligned with the original road at every width. */
+.world-clouds{object-fit:fill}
+
+/* Seam refinements: cross-blended sky and a brief approach fading into clouds. */
+.world-sky{object-fit:fill;bottom:calc(100% - var(--sky-overlap));height:calc(var(--sky-height) + var(--sky-overlap))}
+.scene{mask-image:linear-gradient(to bottom,transparent,#000 3.31%,#000)!important}
+
+.world-clouds{height:var(--approach-height);object-fit:fill;mask-image:linear-gradient(#000,#000 40%,transparent 98%)}
+
+
+/* One opaque high-resolution board/approach image; no repair overlays. */
+.scene.night{height:138.62069%;object-fit:fill!important;mask-image:linear-gradient(to bottom,transparent,#000 2.39%,#000 97%,transparent 100%)!important}
+
+.scene.night{mask-image:linear-gradient(to bottom,transparent,#000 6.37%,#000 97%,transparent 100%)!important}
+
+/* Original image ends at the bottom of the viewport; sky extension only. */
+.sky-atmosphere{background:#11112a none center bottom/cover no-repeat;filter:none}
+.scene.night{height:100%;object-fit:fill!important;mask-image:linear-gradient(to bottom,transparent,#000 8.83%,#000)!important}
+
+/* Balanced initial view; original moon is never masked or stretched. */
+.sky-atmosphere{background-image:none}
+.world-sky{bottom:100%;height:var(--sky-height);object-fit:fill}
+.scene.night{height:100%;object-fit:contain!important;mask-image:none!important}
+
+.sky-atmosphere{background-image:none}
+
+.sky-atmosphere{background-image:none}
+
+.sky-atmosphere{background-image:none}
+.swipe-hint{display:none}
+
+.sky-atmosphere{background-image:none}
+
+/* Continuous retouched sky and untouched original board share one canvas. */
+.scene.night{top:-94.4827586%;height:194.4827586%;width:100%;object-fit:fill!important;mask-image:linear-gradient(transparent,#000 4%,#000)!important}
+
+/* Float navigation in the open sky, with comfortable edge spacing. */
+#explore-menu,.zoom-controls{top:clamp(32px,7svh,72px);bottom:auto}
+#explore-menu{left:clamp(20px,4vw,64px)}
+.zoom-controls{right:clamp(20px,4vw,64px)}
+#portfolio-menu{top:calc(clamp(32px,7svh,72px) + 60px);bottom:auto;left:clamp(20px,4vw,64px);max-height:calc(100svh - 150px);overflow-y:auto}
+@media(max-width:600px){
+ #explore-menu,.zoom-controls{top:calc(env(safe-area-inset-top,0px) + 28px);bottom:auto}
+ #explore-menu{left:16px;min-height:44px}
+ .zoom-controls{right:16px}
+ .zoom-controls button{min-height:36px}
+ #portfolio-menu{top:calc(env(safe-area-inset-top,0px) + 88px);bottom:auto;left:16px;max-height:calc(100svh - 112px)}
+}
+
+/* A circular feathered halo follows the moon through every zoom level. */
+.moon-halo{position:absolute;left:94.09594%;top:13.7931%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border-radius:50%;background:radial-gradient(circle,transparent 34%,rgba(220,205,255,.045) 42%,rgba(219,205,255,.22) 49%,rgba(198,180,250,.15) 56%,rgba(169,148,226,.065) 66%,transparent 79%);mix-blend-mode:screen}
+#explore-menu,.zoom-controls{top:clamp(84px,17svh,160px);bottom:auto}
+#portfolio-menu{top:calc(clamp(84px,17svh,160px) + 60px);max-height:calc(83svh - 84px)}
+@media(max-width:600px){#explore-menu,.zoom-controls{top:calc(env(safe-area-inset-top,0px) + 15svh)}#portfolio-menu{top:calc(env(safe-area-inset-top,0px) + 15svh + 60px);max-height:calc(85svh - 84px)}}
+
+.lunar-atmosphere{position:absolute;inset:-100% 0 0;overflow:hidden;pointer-events:none}
+.moon-halo{top:56.89655%;background:radial-gradient(circle,rgba(221,208,255,.15),rgba(218,204,255,.13) 38%,rgba(199,181,245,.085) 53%,rgba(178,157,231,.035) 67%,transparent 84%)}
+
+/* Guided destinations replace manual zoom and panning. */
+.board-scroll{overflow:hidden!important;cursor:default}.board{transform-origin:0 0;will-change:transform}
+.pan,.swipe-hint{display:none!important}
+.sky-atmosphere{background-image:none;background-position:center bottom;background-size:cover}
+/* Only the lively lower sky remains; the empty upper band is omitted. */
+.scene.night{mask-image:none!important;clip-path:inset(25.9% 0 0)}
+#return-world{position:fixed;right:clamp(20px,4vw,64px);top:clamp(84px,17svh,160px);z-index:4;background:#171329df;border:1px solid #dac2ff55;border-radius:28px;padding:11px 20px;font-size:14px;backdrop-filter:blur(18px)}
+#return-world[hidden]{display:none}
+.at-destination #panel{width:min(440px,43vw);max-height:70svh;margin:auto 4vw auto auto;background:#11132aeF;backdrop-filter:blur(14px)}
+#panel::backdrop{background:#090e251a;backdrop-filter:none}
+.destination-links{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}.destination-links button{border:1px solid #dac2ff44;border-radius:20px;padding:6px 10px;font-size:14px}.destination-links button[aria-pressed=true]{background:#9a75cf40;border-color:#ddc2ff}
+@media(max-width:650px){.at-destination #panel{width:calc(100vw - 28px);max-height:44svh;margin:auto 14px 18px}#return-world{top:15svh;right:16px;padding:10px 14px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.board{will-change:auto}}
+/* Blend only the distant sky and outside edges; keep destinations crisp. */
+.scene.night{clip-path:none;mask-image:linear-gradient(transparent,#000 5%,#000)!important}
+.sky-atmosphere{background-image:none;transition:filter 1.1s ease,transform 1.1s ease}
+.at-destination .sky-atmosphere{filter:blur(28px) brightness(.75);transform:scale(1.1)}
+.at-destination .scene.night{mask-image:linear-gradient(to right,transparent,#000 5%,#000 92%,transparent)!important}
+@media(prefers-reduced-motion:reduce){.sky-atmosphere{transition:none}}
+.at-destination .scene.night{mask-image:linear-gradient(to right,transparent,#000 5%,#000 92%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 88%,transparent)!important;mask-composite:intersect!important}
+.paused .sky-atmosphere{transition:none}
+
+/* Bounded manual zoom shares the destination camera; home is the minimum. */
+.at-destination .zoom-controls{display:none}.zoom-controls{top:clamp(84px,17svh,160px);bottom:auto}
+.board{container-type:inline-size}
+.portal-sign{position:absolute;left:47.14%;top:16.5%;width:6.45%;height:7.4%;display:grid;place-items:center;background:linear-gradient(#24253d,#14172b);border:1px solid #d8d3ff;border-radius:3px;box-shadow:0 0 4px #ad9fff88,inset 0 0 4px #aa9aff44;color:#f6f2ff;text-shadow:0 0 4px #a5a5ff;font:400 1.2cqw/1 Arial,sans-serif;letter-spacing:.06em;pointer-events:none}
+/* Remove the empty upper-sky band from the sky layer, retaining the board. */
+.sky-atmosphere{background-size:100% 175%;background-position:center bottom}
+.scene.night{mask-image:linear-gradient(transparent,transparent 19%,#000 38%,#000)!important}
+@media(max-width:600px){.zoom-controls{top:calc(env(safe-area-inset-top,0px) + 15svh)}}
+.sky-atmosphere{background-image:none;background-size:cover;background-position:center bottom}
+.manual-zoom .board-scroll{cursor:grab;touch-action:none}.manual-zoom .board-scroll:active{cursor:grabbing}
+
+/* A genuine two-axis scroll surface, with guided camera travel retained. */
+.board-scroll{overflow:auto!important;overscroll-behavior:contain;scrollbar-width:thin;overflow-anchor:none;scroll-behavior:auto}
+.camera-space{position:relative;min-width:100%;min-height:100%;isolation:isolate;overflow:hidden}
+.camera-space .board{position:absolute;min-width:0!important;margin:0;transform-origin:0 0}
+.at-destination .board-scroll{overflow:hidden!important}
+.manual-zoom .board-scroll{cursor:grab;touch-action:pan-x pan-y}.manual-zoom .board-scroll:active{cursor:grabbing}
+/* Keep the upper sky crisp during free exploration; no haze filter. */
+.sky-atmosphere{filter:none;transform:none}
+
+.sky-atmosphere{background-image:none;filter:none}
+.board-scroll{scrollbar-width:none}.board-scroll::-webkit-scrollbar{display:none}
+.camera-space .board{user-select:none}
+/* Match the original artwork: diffused light under soft atmospheric cloud cover. */
+.sky-atmosphere{background-image:none;background-size:cover;background-position:center bottom;filter:none}
+
+/* Taller-board trial: the upper sky and round moon retain their exact proportions. */
+.art-upper,.art-lower{position:absolute;left:0;width:100%;overflow:hidden;pointer-events:none}
+.art-upper img,.art-lower img{position:absolute;left:0;width:100%;max-width:none;object-fit:fill;user-select:none;pointer-events:none}
+.art-upper img{mask-image:linear-gradient(transparent,transparent 19%,#000 38%,#000)}
+.at-destination .art-upper{mask-image:linear-gradient(to right,transparent,#000 5%,#000 92%,transparent)}
+.at-destination .art-lower{mask-image:linear-gradient(to right,transparent,#000 5%,#000 92%,transparent),linear-gradient(#000,#000 88%,transparent);mask-composite:intersect}
+
+/* Original-only sky: no generated haze or separate color treatment. */
+.sky-atmosphere{inset:0 0 auto;background:#10132a url('night-original-sky-band.jpg') center/100% 100% no-repeat;filter:none;transform:none}
+.art-upper img{mask-image:linear-gradient(transparent,#000 10%,#000)}
+.at-destination .sky-atmosphere{height:100vh!important;filter:none;transform:none}
+.sky-atmosphere{background-size:cover;background-position:center bottom}
+.art-upper img{mask-image:linear-gradient(transparent,#000 17%,#000)}
+/* Bree selected the upward-stretched original-sky treatment. */
+.sky-atmosphere{background-size:100% 100%;background-position:center}
+.art-upper img{mask-image:linear-gradient(transparent,#000 10%,#000)}
+/* Keep the original moon and its halo fully visible through the sky transition. */
+.art-upper img{mask-image:linear-gradient(transparent,#000 10%,#000),radial-gradient(ellipse 5.5% 16.5% at 94.09594% 13.7931%,#000 84%,transparent 100%);mask-composite:add}
+/* Feather to zero at the source edge while protecting the complete moon disc. */
+.art-upper img{mask-image:linear-gradient(transparent,#000 10%,#000),radial-gradient(ellipse 4.6% 13.76% at 94.09594% 13.7931%,#000 96%,transparent 100%);mask-composite:add}
+
+/* Responsive usability: desktop artwork and approved sky remain unchanged. */
+.explore-short{display:none}
+#panel{overscroll-behavior:contain;overflow-wrap:anywhere}
+#panel input,#panel select,#panel textarea{max-width:100%;min-width:0;font-size:16px}
+#panel img,#panel video,#panel audio,#panel iframe{max-width:100%}
+@media(max-width:1100px) and (orientation:portrait), (max-width:650px){
+ :root{--compact-hud-top:clamp(48px,10svh,100px)}
+ #explore-menu,.zoom-controls,#return-world{top:calc(env(safe-area-inset-top,0px) + var(--compact-hud-top));bottom:auto}
+ #explore-menu{left:max(12px,env(safe-area-inset-left,0px));padding:10px 14px;font-size:14px;min-height:44px}
+ .zoom-controls,#return-world{right:max(12px,env(safe-area-inset-right,0px))}
+ .zoom-controls button{min-width:44px;min-height:44px;padding:8px 10px}
+ #zoom-fit{font-size:14px}
+ #return-world{min-height:44px;font-size:14px;padding:10px 14px}
+ #portfolio-menu{top:calc(env(safe-area-inset-top,0px) + var(--compact-hud-top) + 62px);bottom:auto;left:max(12px,env(safe-area-inset-left,0px));max-height:calc(100dvh - var(--compact-hud-top) - env(safe-area-inset-top,0px) - 80px);max-width:calc(100vw - 24px);overflow-y:auto}
+ #navigation button,.menu-extras button{min-height:44px;font-size:14px}
+ #panel{width:min(680px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:18px}
+ .at-destination #panel{width:min(680px,calc(100vw - 24px));max-height:60dvh;margin:auto auto max(12px,env(safe-area-inset-bottom,0px));padding:18px}
+ .panel-top{top:0;margin:-4px -2px 8px;padding:4px 2px 10px;gap:12px}
+ .panel-top button{min-height:44px;font-size:14px}
+ .destination-links{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:14px;padding-bottom:4px;scrollbar-width:thin}
+ .destination-links button{flex:0 0 auto;min-height:44px;padding:8px 12px;font-size:14px}
+ #panel h2{font-size:clamp(28px,6vw,36px);line-height:1.15;margin:10px 0 14px}
+ #panel .lead{font-size:16px;line-height:1.55;margin:0 0 18px}
+ .project{min-width:0;gap:12px;min-height:48px;padding:14px 0}
+ .project strong{min-width:0;overflow-wrap:anywhere;font-size:16px}
+ .project small{font-size:13px}
+ .filters{flex-direction:column;gap:12px;margin-top:16px}
+ .filters label{min-width:0;font-size:14px}
+ .filters input,.filters select{width:100%;min-height:44px}
+}
+@media(max-width:380px){.explore-long{display:none}.explore-short{display:inline}}
+@media(max-width:600px){.project{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.project small{white-space:normal}}
+@media(max-height:500px) and (orientation:landscape){
+ #explore-menu,.zoom-controls,#return-world{top:calc(env(safe-area-inset-top,0px) + 24px);bottom:auto}
+ #portfolio-menu{top:calc(env(safe-area-inset-top,0px) + 82px);bottom:auto;max-height:calc(100dvh - 100px)}
+ #panel,.at-destination #panel{max-height:calc(100dvh - 24px);padding:16px 20px}
+ .at-destination #panel{width:min(460px,54vw);margin:auto max(12px,env(safe-area-inset-right,0px)) auto auto}
+ .panel-top{top:0;padding:4px 0 8px}.panel-top button{min-height:40px}
+ .destination-links{flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px}.destination-links button{flex:0 0 auto;min-height:40px}
+ #panel h2{font-size:30px;margin:8px 0 12px}#panel .lead{font-size:16px}
+}
+@media(min-width:651px) and (max-width:1100px){
+ .zoom-controls button{min-width:44px;min-height:44px;padding:8px 10px}#zoom-fit{font-size:14px}
+ #explore-menu,.panel-top button{min-height:44px}
+ #navigation button,.menu-extras button,.destination-links button{min-height:44px;font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){.panel-top button,.destination-links button{min-height:44px}}
+
+/* One moving world: the original sky shares the board's camera and scrolling. */
+.board .sky-atmosphere{position:absolute;inset:auto;height:var(--attached-sky-height)!important;filter:none!important;transform:none!important;transition:none;z-index:0}
+.art-upper,.art-lower,.lunar-atmosphere{z-index:1}.portal-sign{z-index:2}.hotspot{z-index:3}
+.hotspot-tip{display:none!important}
+/* Non-modal portfolio panels leave the world controls usable. */
+#panel{position:fixed;inset:0}
+#portfolio-menu{z-index:12}
+/* Reflected edge fill travels with the sky and avoids blank sides during a focus zoom. */
+.board .sky-atmosphere::before,.board .sky-atmosphere::after{content:"";position:absolute;top:0;bottom:0;width:100%;background:inherit;transform:scaleX(-1);pointer-events:none}
+.board .sky-atmosphere::before{right:100%}.board .sky-atmosphere::after{left:100%}
+#panel{height:fit-content;overflow:auto}
+@media(min-width:651px) and (orientation:landscape) and (min-height:501px){
+ .at-destination #panel{margin-top:calc(clamp(84px,17svh,160px) + 64px);margin-bottom:16px;max-height:min(70svh,calc(100dvh - clamp(84px,17svh,160px) - 80px))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .at-destination #panel{margin-top:84px;margin-bottom:12px;max-height:calc(100dvh - 96px)}
+}
+/* Shared controls remain above every information panel. */
+:root{--world-hud-top:clamp(84px,17svh,160px)}
+#explore-menu,.zoom-controls,#return-world{z-index:14}
+#portfolio-menu{z-index:15}
+#panel{margin-top:calc(var(--world-hud-top) + 64px);margin-bottom:16px;max-height:min(88svh,calc(100dvh - var(--world-hud-top) - 80px))}
+@media(max-width:1100px) and (orientation:portrait), (max-width:650px){
+ :root{--world-hud-top:calc(env(safe-area-inset-top,0px) + var(--compact-hud-top))}
+ .at-destination #panel{margin-top:auto}
+}
+@media(max-height:500px) and (orientation:landscape){:root{--world-hud-top:calc(env(safe-area-inset-top,0px) + 24px)}}
+/* Only the controls have a surface; no full-width strip behind them. */
+#panel .panel-top{background:transparent;border:0;box-shadow:none;backdrop-filter:none;pointer-events:none}
+#panel .panel-top button{pointer-events:auto;background:#171329e6;border:1px solid var(--hud-border);border-radius:999px;padding:8px 14px;backdrop-filter:blur(14px)}
+
+/* Keep mobile scroll anchoring from moving the camera as artwork loads. */
+.board-scroll,.camera-space,.board{overflow-anchor:none;scroll-behavior:auto}
+
+/* Portrait shares the immersive canvas, with a bounded entrance camera. */
+@media(max-width:1100px) and (orientation:portrait){
+ .portrait-world .board-scroll{touch-action:none;overflow:clip!important;overscroll-behavior:none}
+ .portrait-world .camera-space{overflow:clip}
+ .portrait-world.at-destination .hotspot{outline:none!important;border-color:transparent!important;box-shadow:none!important;background:transparent!important}
+}
+
+/* The portfolio gateway opens a direct, searchable collection. */
+.portal-sign{left:46.75%;width:7.25%;font-size:1cqw;letter-spacing:.035em}
+@media(min-width:651px) and (min-height:501px) and (orientation:landscape){
+ .portfolio-view #panel{width:min(960px,calc(100vw - 80px));margin-left:auto;margin-right:auto}
+ .portfolio-view .filters{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:16px}
+}
+
+/* Unpublished silver / blue-green glass exploration. Artwork and camera unchanged. */
+:root{--bg:#091d27;--accent:#cceee9;--hud-border:#ecffffa6}
+html,body{background:#091d27}
+#panel,.at-destination #panel,#portfolio-menu{
+ --text:#17333e;--muted:#35535c;--accent:#234f5c;--line:#6f919d45;--bg:#eef7f6;--soft:#ffffff65;
+ color:var(--text);color-scheme:light;
+ background:linear-gradient(145deg,#ffffffad 0%,#deeeedb8 48%,#d5e8edbf 100%);
+ border:1px solid #f4ffffd9;
+ backdrop-filter:blur(18px) saturate(.35) brightness(1.18);-webkit-backdrop-filter:blur(18px) saturate(.35) brightness(1.18);
+ box-shadow:inset 0 1px 0 #fff,inset 0 0 30px #f0ffff70,0 18px 70px #02151d52,0 0 28px #c5f5f318;
+}
+#panel h2{color:#17333e}#panel .lead{color:#314e58}
+#panel .eyebrow{color:#456771}#panel .note,#result-count,.project small,.filters label{color:#35535c}
+#panel .project{border-color:#7896a13b}#panel .project:hover{color:#126674;background:#ffffff30}
+#panel input,#panel select{background:#f9ffffad;color:#17333e;border:1px solid #86a7b18f;box-shadow:inset 0 1px 3px #2949530b;color-scheme:light}
+#panel input::placeholder{color:#627a83}
+#explore-menu,.zoom-controls,#return-world{
+ color:#17333e;background:linear-gradient(145deg,#ffffffad,#d8eeeeb8);border:1px solid #f0ffffbf;
+ backdrop-filter:blur(16px) saturate(.35) brightness(1.18);-webkit-backdrop-filter:blur(16px) saturate(.35) brightness(1.18);
+ box-shadow:inset 0 1px 0 #fff,0 6px 28px #041e2c35,0 0 20px #dbffff16;
+}
+.zoom-controls button,#panel .panel-top button{color:#17333e}
+.zoom-controls button:hover,#explore-menu:hover,#return-world:hover{background:#ffffffa6}
+#panel .panel-top{background:transparent}
+#panel .panel-top button{background:#f4ffffb8;border-color:#91aeb57a;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #fff8}
+.destination-links button,#portfolio-menu #navigation button,.menu-extras button{color:#244650;border-color:#6f929d60;background:#ffffff32}
+.destination-links button:hover,#portfolio-menu #navigation button:hover,.menu-extras button:hover{background:#ffffffa8;color:#17333e;border-color:#618894}
+.destination-links button[aria-pressed=true]{background:#315b65;color:#f5ffff;border-color:#315b65;box-shadow:inset 0 1px 0 #ffffff24}
+#portfolio-menu #navigation span{color:#406f79}
+.portal-sign{background:linear-gradient(#334c58,#1d333e);border-color:#d9eff2;color:#f5ffff;box-shadow:0 0 5px #cfedec88,inset 0 0 4px #d4eeee44;text-shadow:0 0 4px #d8f5f5}
+#panel :focus-visible,#portfolio-menu :focus-visible{outline-color:#356d7c}
+
+/* Clear icy silver-blue glass, matched to the original tree highlights. */
+#panel,.at-destination #panel,#portfolio-menu{
+ --text:#f0f5ff;--muted:#d2dff2;--accent:#e3ecff;--line:#dae6ff38;--bg:#172638;--soft:#e0eaff12;
+ color:var(--text);color-scheme:dark;
+ background:linear-gradient(145deg,#e0eaff27,#adc6ed16 55%,#c8dafa20);
+ border-color:#e0eaff91;
+ backdrop-filter:blur(10px) saturate(.12) brightness(.62);-webkit-backdrop-filter:blur(10px) saturate(.12) brightness(.62);
+ box-shadow:inset 0 1px 0 #f2f7ff80,inset 0 0 24px #d7e7ff0a,0 18px 70px #03101c40,0 0 24px #d5e4ff12;
+ text-shadow:0 1px 3px #07121d85;
+}
+#panel h2{color:#f2f6ff}#panel .lead{color:#e2eafa}
+#panel .eyebrow,#panel .note,#result-count,.project small,.filters label{color:#d2dff2}
+#panel .project{border-color:#d5e4ff38}#panel .project:hover{color:#fff;background:#e2ecff12}
+#panel input,#panel select{background:#1222358c;color:#f0f5ff;border-color:#d1e0fb60;box-shadow:inset 0 1px 0 #e5eeff12;color-scheme:dark}
+#panel input::placeholder{color:#c3d3ea}
+#explore-menu,.zoom-controls,#return-world{
+ color:#f1f6ff;background:linear-gradient(145deg,#e3edff36,#bad2f51c);border-color:#e5eeffa0;
+ backdrop-filter:blur(10px) saturate(.12) brightness(.62);-webkit-backdrop-filter:blur(10px) saturate(.12) brightness(.62);
+ box-shadow:inset 0 1px 0 #eff5ff88,0 6px 28px #04152630,0 0 20px #d4e5ff10;text-shadow:0 1px 3px #07121d80;
+}
+.zoom-controls button,#panel .panel-top button{color:#f0f5ff}
+.zoom-controls button:hover,#explore-menu:hover,#return-world:hover{background:#e4edff25}
+#panel .panel-top button{background:#c7dbfa20;border-color:#dbe8ff80;box-shadow:inset 0 1px 0 #f1f7ff55;backdrop-filter:blur(12px) brightness(.7)}
+.destination-links button,#portfolio-menu #navigation button,.menu-extras button{color:#edf3ff;border-color:#d8e5fc50;background:#e4edff0c}
+.destination-links button:hover,#portfolio-menu #navigation button:hover,.menu-extras button:hover{background:#e2edff26;color:#fff;border-color:#dae8ff9c}
+.destination-links button[aria-pressed=true]{background:#d8e7ffcf;color:#192b40;border-color:#f1f6ffb0;text-shadow:none;box-shadow:inset 0 1px 0 #fff9}
+#portfolio-menu #navigation span{color:#dce9ff}
+#panel :focus-visible,#portfolio-menu :focus-visible{outline-color:#e1ecff}
+.portal-sign{background:linear-gradient(#32445b,#1c2c40);border-color:#e2edff;color:#f4f7ff;box-shadow:0 0 5px #d1e1ff88,inset 0 0 4px #dce8ff44;text-shadow:0 0 4px #e3ecff}
+
+/* White glass is the surface; blue and lavender are reflected edge light. */
+#panel,.at-destination #panel,#portfolio-menu{
+ --text:#202e44;--muted:#46576d;--accent:#354f83;--line:#7d93b544;--bg:#f7faff;--soft:#ffffff50;
+ color:var(--text);color-scheme:light;text-shadow:none;
+ background:radial-gradient(ellipse at 0 0,#b4d5ff25,transparent 48%),radial-gradient(ellipse at 100% 100%,#c9baff20,transparent 48%),linear-gradient(145deg,#ffffffc4,#f5f8ffb5 60%,#ffffffe0);
+ border:1px solid #ffffffed;
+ backdrop-filter:blur(14px) saturate(.4) brightness(1.1);-webkit-backdrop-filter:blur(14px) saturate(.4) brightness(1.1);
+ box-shadow:inset 0 1px 0 #fff,inset 1px 0 14px #d0e7ff55,inset -1px -1px 15px #e3dbff45,0 15px 55px #04112738,0 0 16px #adceff55,0 0 36px #baaeff30;
+}
+#panel h2{color:#202e44}#panel .lead{color:#394d65}
+#panel .eyebrow,#panel .note,#result-count,.project small,.filters label{color:#46576d}
+#panel .project{border-color:#8a9cb73b}#panel .project:hover{color:#304d84;background:#ffffff3d}
+#panel input,#panel select{background:#ffffff9c;color:#202e44;border-color:#a7b9d189;box-shadow:inset 0 1px 2px #23364d0a;color-scheme:light}
+#panel input::placeholder{color:#63748c}
+#explore-menu,.zoom-controls,#return-world{
+ color:#202e44;text-shadow:none;background:linear-gradient(145deg,#ffffffc9,#f5f8ffb8);border:1px solid #fff;
+ backdrop-filter:blur(14px) saturate(.4);-webkit-backdrop-filter:blur(14px) saturate(.4);
+ box-shadow:inset 0 1px 0 #fff,0 5px 22px #091b3625,0 0 12px #b1d0ff55,0 0 24px #c6b8ff30;
+}
+.zoom-controls button,#panel .panel-top button{color:#202e44}
+.zoom-controls button:hover,#explore-menu:hover,#return-world:hover{background:#ffffffc9}
+#panel .panel-top button{background:#ffffffa6;border-color:#ffffffd9;box-shadow:inset 0 1px 0 #fff,0 0 10px #bbd7ff35;backdrop-filter:blur(14px)}
+.destination-links button,#portfolio-menu #navigation button,.menu-extras button{color:#30445f;border-color:#91a7c459;background:#ffffff35}
+.destination-links button:hover,#portfolio-menu #navigation button:hover,.menu-extras button:hover{background:#ffffffb5;color:#263d60;border-color:#b2c8ed}
+.destination-links button[aria-pressed=true]{background:#f7faffda;color:#304d83;border-color:#b7cefa;box-shadow:inset 0 1px 0 #fff,0 0 12px #accbff50,0 0 20px #c0b2ff30;text-shadow:none}
+#portfolio-menu #navigation span{color:#5475a2}
+#panel :focus-visible,#portfolio-menu :focus-visible{outline-color:#587ab9}
+
+/* Destination content owns navigation until Home returns to the world. */
+.at-destination #explore-menu,.at-destination .zoom-controls,.at-destination #return-world,
+.view-open #explore-menu,.view-open .zoom-controls,.view-open #return-world,
+.view-open #portfolio-menu,.view-open .pan,.view-open .swipe-hint{display:none!important}
+
+/* Match the Research plaque: rounded monoline lettering and cool white neon. */
+.portal-sign{left:44.8%;width:11.2%;padding:.2cqw .34cqw;border-radius:.3cqw;border:1px solid #e4e8ff;background:linear-gradient(155deg,#20263c,#11182c 65%);color:#f5f5ff;box-shadow:0 0 .2cqw #b6c4ff,0 0 .5cqw #b6a9ff66,inset 0 0 .28cqw #afbcff55;text-shadow:none}
+.portal-sign svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 .14cqw #bdcaff)}
+
+/* Short, bold rounded neon, with the original plaque's soft lavender halo. */
+.portal-sign{border-radius:.6cqw;border-color:#e2d9f7;background:linear-gradient(155deg,#25283b,#12172a 68%);color:#faf6ff;box-shadow:0 0 .18cqw #e7ddff,0 0 .48cqw #c9b7ff77,inset 0 0 .28cqw #c2b0f655,0 .12cqw .18cqw #04071499}
+.portal-sign svg{filter:drop-shadow(0 0 .12cqw #e8ddff) drop-shadow(0 0 .23cqw #c5b0ff99)}
+
+/* Restrained glow, consistent with the neighboring artwork plaques. */
+.portal-sign{color:#f0ebff;border-color:#c4c8e1;box-shadow:0 0 .09cqw #cfc5f35c,inset 0 0 .1cqw #b9b1da28,0 .12cqw .18cqw #04071499}
+.portal-sign svg{filter:drop-shadow(0 0 .055cqw #c7b7f287)}
+
+/* A small neon halo without a floating drop shadow. */
+.portal-sign{color:#f7f1ff;border-color:#dad8ee;box-shadow:0 0 .13cqw #cbbdf276,inset 0 0 .1cqw #c0b3e531}
+.portal-sign svg{filter:drop-shadow(0 0 .1cqw #cdbbf2c4)}
+
+/* White neon tubing with a close lavender halo, matching the painted signs. */
+.portal-sign{color:#fffaff;border-color:#f8f2ff;box-shadow:0 0 .055cqw #fff5ff,0 0 .19cqw #c6b4f7a3,inset 0 0 .11cqw #d8c8ff70}
+.portal-sign svg{filter:drop-shadow(0 0 .045cqw #fff5ff) drop-shadow(0 0 .15cqw #c6b1f1bd)}
+
+/* Slightly larger, with the neighboring plaques' navy face and icy neon. */
+.portal-sign{left:44.15%;width:12.5%;background:linear-gradient(150deg,#26334e 0%,#1c2943 55%,#142139 100%);color:#f4f3ff;border-color:#e9edff;box-shadow:0 0 .06cqw #f0f3ff,0 0 .2cqw #b9c7f9ad,inset 0 0 .13cqw #becbf66b}
+.portal-sign svg{filter:drop-shadow(0 0 .05cqw #f6f2ff) drop-shadow(0 0 .16cqw #bbc4f5c4)}
+
+/* Cooler blue-lavender tubing with a softer, less white core. */
+.portal-sign{color:#d4d4f5;border-color:#bec8ec;box-shadow:0 0 .05cqw #c7cff267,0 0 .17cqw #aebbed7d,inset 0 0 .1cqw #b4bee843}
+.portal-sign svg{filter:drop-shadow(0 0 .045cqw #d1cdf36b) drop-shadow(0 0 .13cqw #abb6e88c)}
+
+/* Source-backed editorial galleries inside the approved white-glass interiors. */
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin:26px 0}
+.work-card{min-width:0;overflow:hidden;border:1px solid #9aaecb66;border-radius:12px;background:#f9fbffb8;box-shadow:0 4px 18px #203c5910;color:#202e44;text-shadow:none}
+.work-card-main{display:block;text-decoration:none;color:inherit}.work-card-main:hover{color:#294f82}.work-card-main:focus-visible{outline:3px solid #607eb2;outline-offset:-4px}
+.work-card figure{margin:0;padding:14px;background:#e9eff8;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid #c4d0e244}
+.work-card figure img{display:block;width:100%;height:100%;object-fit:contain}
+.work-card-copy{padding:18px 18px 14px}.work-meta{font-size:12px;line-height:1.6;color:#526780;margin:0 0 10px}.work-card h3{font:24px/1.15 Georgia,serif;letter-spacing:-.4px;font-weight:400;margin:0 0 12px;overflow-wrap:anywhere}.work-card-copy>p:not(.work-meta){font-size:15px;line-height:1.65;margin:0 0 15px;color:#435873}.work-details{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:#354f78}
+.work-card-file{padding:0 18px 16px}.work-source{display:flex;flex-direction:column;gap:4px;border-top:1px solid #a6bad640;padding-top:12px;font-size:14px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}.work-source small{font-size:12px;color:#5b7088;text-decoration:none}
+.gallery-note{font-size:14px;line-height:1.7;color:#46576d;border-top:1px solid #a7bbd344;padding-top:18px}.editorial-index-link{font-size:15px;text-decoration:underline;text-underline-offset:4px;display:inline-block;margin:0 0 8px;color:#304e7a}
+.about-editorial{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:28px;align-items:start}.bree-portrait{margin:0;border-radius:10px;overflow:hidden;border:1px solid #e8effa;background:#eff3f8}.bree-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center}.approved-intro{font-size:17px;line-height:1.8;margin:0 0 22px;color:#283d58}.cv-link{display:flex;flex-direction:column;gap:5px;border:1px solid #9eb4d370;border-radius:8px;padding:13px 16px;text-decoration:underline;text-underline-offset:4px;background:#fff7;font-size:15px;color:#29466f}.cv-link small{font-size:12px;color:#61748a}
+@media(max-width:1100px){.about-editorial{grid-template-columns:1fr}.bree-portrait{max-width:230px}.approved-intro{font-size:16px}}
+@media(max-width:650px){.work-grid{grid-template-columns:1fr;gap:18px}.work-card h3{font-size:24px}.work-meta{font-size:13px}.work-card-copy>p:not(.work-meta){font-size:16px}}
+
+.work-card-main:has(img[src^="cover"]) figure,.index-card:has(img[src^="cover"]) img{aspect-ratio:1!important;height:auto!important} .work-card-main img[src^="cover"]{object-fit:contain!important}

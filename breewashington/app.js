@@ -1,0 +1,215 @@
+const $=s=>document.querySelector(s);const panel=$('#panel'),body=$('#panel-body');let projects=[],currentCategory=null,returnFocus=null;
+const categories={research:{title:'Research',lead:'Questions about minds, media, sleep, sensory environments, and human flourishing.',match:p=>p.focuses.includes('research')},music:{title:'Music',lead:'Original music, creative process, and inquiry into sound and sensory experience.',match:p=>p.focuses.includes('music')},digital:{title:'Digital media',lead:'Exploring how media and technology shape experience through research, measurement, data, and creative experimentation.',match:p=>p.focuses.includes('digital')},future:{title:'Portfolio',lead:'Research, writing, and creative technology in one collection.',match:()=>true}};
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(html,back=false){document.documentElement.classList.remove('portfolio-view');document.documentElement.classList.add('view-open');landscape.inert=true;closeMenu();if(!panel.open){returnFocus=$('#portfolio-menu').contains(document.activeElement)?$('#explore-menu'):document.activeElement;panel.show()}body.innerHTML=html;$('#back').hidden=!back;panel.scrollTop=0;$('#close').focus({preventScroll:true});updateZoomControls()}
+function label(p){return p.kind||p.type}
+function sourceLink(f){return `<a class="work-source" href="${safe(f.url)}" ${f.format==='DOCX'?'download':'target="_blank" rel="noopener"'}>${safe(f.label)}<small>${safe(f.format)} · ${safe(f.sizeLabel)}</small></a>`}
+function rows(items){return items.map(p=>{const first=p.files.find(f=>f.format==='PDF'||f.format==='HTML')||p.files[0];return `<article class="work-card"><a class="work-card-main" href="${safe(p.detailUrl)}"><figure><img src="${safe(p.thumbnail)}" alt="Preview from ${safe(p.title)}" loading="lazy" width="1200" height="750"></figure><div class="work-card-copy"><p class="work-meta">${safe(p.date)} · ${safe(p.kind)}</p><h3>${safe(p.title)}</h3><p>${safe(p.description)}</p><span class="work-details">Project details</span></div></a><div class="work-card-file">${p.slug==='cover-art'?'<a href="cover-art.html">View six covers</a>':first?sourceLink(first):'<span class="work-source">Ongoing research · confidential materials</span>'}</div></article>`}).join('')}
+function bind(){}
+function category(key){currentCategory=key;const c=categories[key],items=projects.filter(c.match);show(`<p class="eyebrow">bree washington · ${items.length} projects</p><h2 id="panel-title">${c.title}</h2><p class="lead">${c.lead}</p><div class="work-grid">${rows(items)}</div><p class="gallery-note">Explore each project for its date, context, individual contribution, scope, and original materials.</p>`)}
+function openProject(id){const p=projects.find(p=>p.id===id);if(p)location.href=p.detailUrl}
+function archive(){currentCategory=null;show(`<p class="eyebrow">bree washington · complete collection</p><h2 id="panel-title">Portfolio</h2><p class="lead">Research, writing, and creative technology. Explore faculty-led research experience, original coursework, and proposed research. Available materials are linked directly.</p><a class="editorial-index-link" href="portfolio-index.html">Open the editorial portfolio index</a><div class="filters"><label>Search<input id="search" type="search" placeholder="Find a project…"></label><label>Focus<select id="focus"><option value="">All focuses</option><option value="research">Research</option><option value="music">Music</option><option value="digital">Digital media</option><option value="ideas">Proposed research</option></select></label><label>Type<select id="practice"><option value="">All types</option><option>Creative work</option><option>Research experience</option><option>Coursework</option><option>Proposed research</option></select></label></div><p id="result-count" role="status"></p><div class="work-grid" id="results"></div>`);document.documentElement.classList.add('portfolio-view');function filter(){const q=$('#search').value.toLowerCase(),t=$('#practice').value,f=$('#focus').value;const found=projects.filter(p=>(p.title+' '+p.description+' '+p.methods.join(' ')).toLowerCase().includes(q)&&(!t||p.type===t)&&(!f||(f==='ideas'?p.type==='Proposed research':p.focuses.includes(f))));$('#results').innerHTML=found.length?rows(found):'<p>No matching projects. Try another search or filter.</p>';$('#result-count').textContent=found.length+(found.length===1?' project':' projects')}for(const id of ['search','practice','focus'])$('#'+id).addEventListener(id==='search'?'input':'change',filter);filter()}
+function about(){currentCategory='about';show(`<p class="eyebrow">the person behind the world</p><h2 id="panel-title">bree washington</h2><div class="about-editorial"><figure class="bree-portrait"><img src="bree-washington-portrait.jpeg" alt="Portrait supplied by Bree Washington" width="1284" height="2282"></figure><div><p class="approved-intro">I explore the intersections of media, artificial intelligence, and human flourishing, advocating for a future in which AI is neither demonized nor blindly trusted, but deeply understood. My interests center on AI literacy, human–AI symbiosis, and the reciprocal influence of human and machine intelligence.</p><p class="approved-intro">I am equally fascinated by consciousness, 4E cognition (embodied, embedded, enactive, and extended), longevity, and the boundaries of human potential. Through research and creative experimentation, I seek to understand how we might intentionally shape both our technologies and ourselves.</p><a class="cv-link" href="bree-washington-cv.pdf" target="_blank" rel="noopener">Read my curriculum vitae <small>PDF · 3 pages</small></a></div></div>`)}
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>travelTo(b.dataset.category));$('#about').onclick=about;$('#board-about').onclick=()=>travelTo('about');$('#archive').onclick=archive;$('#back').onclick=()=>currentCategory&&categories[currentCategory]?category(currentCategory):archive();$('#close').onclick=()=>exitFocus(true);panel.addEventListener('close',()=>{document.documentElement.classList.remove('portfolio-view','view-open');landscape.inert=false;if(!switchingDestination){returnWorld(overviewOnClose);overviewOnClose=false;const compact=landscape.clientWidth<=1100&&landscape.clientHeight>landscape.clientWidth;(compact?$('#explore-menu'):returnFocus)?.focus({preventScroll:true})}});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;try{paused=paused||localStorage.getItem('bree-still')==='true'}catch{}function applyMotion(){document.documentElement.classList.toggle('paused',paused);$('#motion').textContent=paused?'Enable motion':'Reduce motion';$('#motion').setAttribute('aria-pressed',String(paused))}$('#motion').onclick=()=>{paused=!paused;try{localStorage.setItem('bree-still',String(paused))}catch{}applyMotion()};reduced.addEventListener('change',e=>{if(e.matches){paused=true;applyMotion()}});applyMotion();
+const projectsReady=fetch('projects.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{projects=p}).catch(()=>{$('#load-status').textContent='Project collection could not load. Please refresh.'});
+
+
+// A guided camera journey keeps artwork and destinations in the same world.
+const landscape=$('.board-scroll'),board=$('.board');
+let manualZoom=1,autoFramed=true,overviewOnClose=false;let destination=null,switchingDestination=false,journeyToken=0,cameraAnimation=null;
+const places={research:{x:.24,y:.38},music:{x:.78,y:.35},digital:{x:.79,y:.76},future:{x:.50,y:.25},about:{x:.49,y:.77}};
+
+const space=$('.camera-space');let baseWidth=0,baseHeight=0,baseTop=0,baseLeft=0,renderedZoom=1;
+
+// Preserve the complete sky/moon region; expand only the lower gameboard.
+const skyJoin=210;
+function isPortraitWorld(){return innerWidth<=1100&&innerHeight>innerWidth}
+function mapWorldY(y){const xScale=baseWidth/2168;return y<=skyJoin?y*xScale:skyJoin*xScale+(y-skyJoin)*(baseHeight-skyJoin*xScale)/(725-skyJoin)}
+function sizeArtwork(){
+ const xScale=baseWidth/2168,join=skyJoin*xScale,lowerScale=(baseHeight-join)/(725-skyJoin);
+ const upper=$('.art-upper'),lower=$('.art-lower');
+ const sky=$('.sky-atmosphere'),skyWidth=Math.max(baseWidth,landscape.clientWidth);
+ Object.assign(sky.style,{top:(-(landscape.clientHeight-baseHeight))+'px',left:((baseWidth-skyWidth)/2)+'px',width:skyWidth+'px'});
+ sky.style.setProperty('--attached-sky-height',(landscape.clientHeight-baseHeight+join+32)+'px');
+ Object.assign(upper.style,{top:'0px',height:(skyJoin*xScale)+'px'});
+ Object.assign(upper.firstElementChild.style,{height:(725*xScale)+'px',top:'0px'});
+ Object.assign(lower.style,{top:(join-1)+'px',height:(baseHeight-join+1)+'px'});
+ Object.assign(lower.firstElementChild.style,{height:(725*lowerScale)+'px',top:(-skyJoin*lowerScale+1)+'px'});
+ $('.moon-halo').style.top=(baseHeight+100*xScale)+'px';
+ Object.assign($('.portal-sign').style,{top:(.165*725*xScale)+'px',height:(.082*725*xScale)+'px'});
+ for(const [cls,top,height] of [['research',14,48],['future',14,35],['music',14,42],['digital',56,38],['home',56,38]]){
+  const el=$('.hotspot.'+cls),y=mapWorldY(top/100*725),bottom=mapWorldY((top+height)/100*725);
+  Object.assign(el.style,{top:y+'px',height:(bottom-y)+'px'});
+ }
+}
+
+function measureWorld(){const w=landscape.clientWidth,h=landscape.clientHeight;baseWidth=isPortraitWorld()?Math.max(w,h*1.65):Math.min(w,h*2.25);const natural=baseWidth*725/2168;baseHeight=Math.min(h*.82,natural+(h-natural)*.15);if(isPortraitWorld())baseHeight=natural;else if(h>500&&matchMedia('(hover:hover) and (pointer:fine)').matches)baseHeight=Math.min(h*.82,baseHeight+h*.045);sizeArtwork();return {w,h}}
+function transitionBoard(oldRect,next,animate){
+ const viewport=landscape.getBoundingClientRect();
+ const from=`translate(${oldRect.left-viewport.left-baseLeft+landscape.scrollLeft}px,${oldRect.top-viewport.top-baseTop+landscape.scrollTop}px) scale(${oldRect.width/baseWidth})`;
+ cameraAnimation?.cancel();board.style.transform=next;
+ if(animate&&!paused&&!reduced.matches){cameraAnimation=board.animate([{transform:from},{transform:next}],{duration:950,easing:'cubic-bezier(.22,.65,.18,1)'});return cameraAnimation.finished.catch(()=>{})}
+ return Promise.resolve();
+}
+function cameraTo(key,animate=true){
+ const oldRect=board.getBoundingClientRect();
+ const oldW=Math.max(landscape.clientWidth,space.offsetWidth),oldH=Math.max(landscape.clientHeight,space.offsetHeight);
+ const centerX=(landscape.scrollLeft+landscape.clientWidth/2)/oldW;
+ const centerY=(landscape.scrollTop+landscape.clientHeight/2)/oldH;
+ const wasAtBottom=landscape.scrollTop>=oldH-landscape.clientHeight-2;
+ const {w,h}=measureWorld();
+ if(isPortraitWorld())return portraitCamera(key,oldRect,animate,w,h);
+ if(key){
+  Object.assign(space.style,{width:w+'px',height:h+'px'});landscape.scrollLeft=0;landscape.scrollTop=0;
+  baseLeft=(w-baseWidth)/2;baseTop=h-baseHeight;
+  Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:baseLeft+'px',top:baseTop+'px',margin:'0'});
+  const p=places[key],scale=w<650?2.35:2.15;
+  const compactPortrait=w<=1100&&h>w;
+  const tx=(compactPortrait?w*.5:w*.31)-baseLeft-p.x*baseWidth*scale;
+  const ty=h*(compactPortrait?.27:.51)-baseTop-mapWorldY(p.y*725)*scale;
+  return transitionBoard(oldRect,`translate(${tx}px,${ty}px) scale(${scale})`,animate);
+ }
+ const contentW=Math.max(w,baseWidth*manualZoom),contentH=Math.max(h,h*manualZoom);
+ Object.assign(space.style,{width:contentW+'px',height:contentH+'px'});
+ baseLeft=(contentW-baseWidth*manualZoom)/2;baseTop=contentH-baseHeight*manualZoom;
+ Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:baseLeft+'px',top:baseTop+'px',margin:'0'});
+ // Enter through the lower walkway; subsequent zooms preserve the area being explored.
+ if(manualZoom===1){landscape.scrollLeft=0;landscape.scrollTop=0}
+ else if(renderedZoom===1){landscape.scrollLeft=baseWidth*manualZoom*.49-w/2;landscape.scrollTop=contentH-h}
+ else {landscape.scrollLeft=centerX*contentW-w/2;landscape.scrollTop=wasAtBottom?contentH-h:centerY*contentH-h/2}
+ renderedZoom=manualZoom;
+ return transitionBoard(oldRect,`scale(${manualZoom})`,animate);
+}
+// One explicit camera owns portrait dragging, zoom and reset. Native scroll
+// restoration and mobile toolbar changes cannot move this camera independently.
+let portraitPose=null,portraitReset=true;
+function portraitPanned(){
+ if(!isPortraitWorld()||!portraitPose||destination)return false;
+ const p=portraitPose;
+ return Math.abs(p.x-(p.bw*.49-p.w/2))>2||Math.abs(p.y-p.pad)>2;
+}
+function clampPortrait(){
+ const p=portraitPose;if(!p)return;
+ p.x=Math.max(0,Math.min(p.bw*p.z-p.w,p.x));
+ p.y=Math.max(0,Math.min((p.h+p.pad)*p.z-p.h,p.y));
+}
+function portraitTransform(){const p=portraitPose;return `translate(${-p.x}px,${(p.h+p.pad-baseHeight)*p.z-p.y}px) scale(${p.z})`}
+function renderPortraitDrag(){
+ clampPortrait();cameraAnimation?.cancel();board.style.transform=portraitTransform();updateZoomControls();
+}
+function portraitCamera(key,oldRect,animate,w,h){
+ Object.assign(space.style,{width:w+'px',height:h+'px'});
+ landscape.scrollTo(0,0);baseLeft=0;baseTop=0;
+ Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:'0px',top:'0px',margin:'0'});
+ const pad=h*.22,sky=$('.sky-atmosphere'),artY=h+pad-baseHeight;
+ Object.assign(sky.style,{top:-artY+'px',left:'0px',width:baseWidth+'px'});
+ sky.style.setProperty('--attached-sky-height',(artY+skyJoin*baseWidth/2168+32)+'px');
+ if(key){
+  const p=places[key],z=1.25;
+  return transitionBoard(oldRect,`translate(${w*.5-p.x*baseWidth*z}px,${h*.27-mapWorldY(p.y*725)*z}px) scale(${z})`,animate);
+ }
+ const previous=portraitPose,z=manualZoom;
+ if(!previous||portraitReset){
+  portraitPose={x:baseWidth*.49-w/2,y:pad,z,w,h,pad,bw:baseWidth};portraitReset=false;
+ }else{
+  const bottom=Math.abs(previous.y-((previous.h+previous.pad)*previous.z-previous.h))<2;
+  const cx=(previous.x+previous.w/2)/(previous.bw*previous.z);
+  const cy=(previous.y+previous.h/2)/((previous.h+previous.pad)*previous.z);
+  portraitPose={x:cx*baseWidth*z-w/2,y:bottom?(h+pad)*z-h:cy*(h+pad)*z-h/2,z,w,h,pad,bw:baseWidth};
+ }
+ clampPortrait();renderedZoom=z;
+ const result=transitionBoard(oldRect,portraitTransform(),animate);updateZoomControls();return result;
+}
+// Every orientation starts at the same whole-board overview.
+function openingZoom(){return 1}
+function layoutBoard(){const upright=isPortraitWorld();if(document.documentElement.classList.contains('portrait-world')!==upright)portraitReset=true;document.documentElement.classList.toggle('portrait-world',upright);if(autoFramed&&!destination)manualZoom=openingZoom();manualZoom=Math.min(manualZoom,zoomLimit());updateZoomControls();cameraTo(destination,false)}
+async function travelTo(key){
+ history.replaceState(null,'','#'+(key==='future'?'portfolio':key));
+ const token=++journeyToken;closeMenu();
+ if(panel.open){switchingDestination=true;panel.close();await new Promise(requestAnimationFrame);switchingDestination=false}
+ destination=key;document.documentElement.classList.add('at-destination');$('#return-world').hidden=false;
+ $('#journey-status').textContent='Travelling to '+(categories[key]?.title||'Bree Washington');
+ await cameraTo(key);
+ if(token!==journeyToken)return;
+ if(key==='about')about();else if(key==='future')archive();else category(key);
+ const nav=document.createElement('nav');nav.className='destination-links';nav.setAttribute('aria-label','Visit another destination');
+ for(const [id,c] of Object.entries(categories)){const b=document.createElement('button');b.textContent=c.title;b.setAttribute('aria-pressed',String(id===key));b.onclick=()=>travelTo(id);nav.append(b)}
+ body.prepend(nav);$('#journey-status').textContent='Arrived at '+(categories[key]?.title||'Bree Washington');
+}
+function returnWorld(overview=false){history.replaceState(null,'',location.pathname+location.search);portraitReset=true;manualDrag=null;portraitPointers.clear();portraitPinch=null;autoFramed=!overview;manualZoom=overview?1:openingZoom();renderedZoom=1;++journeyToken;destination=null;document.documentElement.classList.remove('at-destination');$('#return-world').hidden=true;updateZoomControls();cameraTo(null);$('#journey-status').textContent=overview?'The whole world':'Returned to my world'}
+function exitFocus(overview=false){if(panel.open){overviewOnClose=overview;panel.close()}else returnWorld(overview)}
+$('#return-world').onclick=()=>exitFocus();
+function closeMenu(){$('#portfolio-menu').hidden=true;$('#explore-menu').setAttribute('aria-expanded','false')}
+$('#explore-menu').onclick=()=>{const open=$('#portfolio-menu').hidden;$('#portfolio-menu').hidden=!open;$('#explore-menu').setAttribute('aria-expanded',String(open))};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#portfolio-menu').hidden){closeMenu();return}if(panel.open)panel.close();else if(destination)returnWorld()}});
+let layoutFrame;
+window.addEventListener('resize',()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layoutBoard)});
+// Mobile browsers may restore nested scrolling after navigation or rotation.
+// A fresh landing always owns its camera position; deliberate zoom remains local.
+window.addEventListener('pageshow',()=>{
+ portraitReset=true;autoFramed=true;manualZoom=1;renderedZoom=1;
+ if(panel.open){switchingDestination=true;panel.close();requestAnimationFrame(()=>switchingDestination=false)}
+ destination=null;document.documentElement.classList.remove('at-destination');$('#return-world').hidden=true;
+ requestAnimationFrame(()=>{layoutBoard();projectsReady.then(()=>{const key=location.hash.slice(1);if(['research','music','digital','portfolio','about'].includes(key)&&!panel.open)travelTo(key==='portfolio'?'future':key)})})
+});
+requestAnimationFrame(layoutBoard);
+
+function zoomLimit(){return landscape.clientWidth<650?5:2.8}
+function updateZoomControls(){
+ $('#zoom-out').disabled=manualZoom<=1;$('#zoom-in').disabled=manualZoom>=zoomLimit();
+ $('#zoom-status').textContent=Math.round(manualZoom*100)+' percent; home view is the zoom-out limit';
+ document.documentElement.classList.toggle('manual-zoom',manualZoom>1);
+ const zoomed=manualZoom>1||Boolean(destination)||panel.open||portraitPanned();
+ $('#zoom-fit').textContent=zoomed?'Zoom out':'Zoom';
+ $('#zoom-fit').setAttribute('aria-label',zoomed?'Zoom out to overview':'Zoom into the world');
+}
+function setManualZoom(next){if(destination)return;if(next<=1)portraitReset=true;manualDrag=null;portraitPointers.clear();portraitPinch=null;autoFramed=false;manualZoom=Math.min(zoomLimit(),Math.max(1,Math.round(next*100)/100));updateZoomControls();cameraTo(null)}
+$('#zoom-in').onclick=()=>setManualZoom(manualZoom+.3);$('#zoom-out').onclick=()=>setManualZoom(manualZoom-.3);$('#zoom-fit').onclick=()=>{if(panel.open||destination)exitFocus(true);else if(manualZoom>1||portraitPanned())setManualZoom(1);else setManualZoom(manualZoom+.3)};updateZoomControls();
+
+// Native two-axis scrolling plus grab-to-pan; browser scroll bounds prevent overshooting.
+let manualDrag=null,suppressIslandClick=false;
+const portraitPointers=new Map();let portraitPinch=null;
+function pinchPortraitStart(){const [a,b]=[...portraitPointers.values()],p=portraitPose;const x=(a.x+b.x)/2,y=(a.y+b.y)/2;portraitPinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),z:p.z,x:(p.x+x)/p.z,y:(p.y+y)/p.z};manualDrag=null;suppressIslandClick=true}
+landscape.addEventListener('pointerdown',e=>{
+ if(isPortraitWorld()){
+  if(destination||e.button>0||!portraitPose)return;
+  autoFramed=false;portraitPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(portraitPointers.size>=2){pinchPortraitStart();return}
+  suppressIslandClick=false;manualDrag={portrait:true,id:e.pointerId,x:e.clientX,y:e.clientY,left:portraitPose.x,top:portraitPose.y};return;
+ }
+ if(destination||(manualZoom<=1&&!isPortraitWorld())||e.button>0||e.pointerType==='touch')return;
+ autoFramed=false;manualDrag={x:e.clientX,y:e.clientY,left:landscape.scrollLeft,top:landscape.scrollTop};suppressIslandClick=false;
+});
+window.addEventListener('pointermove',e=>{
+ if(isPortraitWorld()&&portraitPointers.has(e.pointerId)&&!destination){
+  portraitPointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(portraitPinch&&portraitPointers.size>=2){
+   const [a,b]=[...portraitPointers.values()],g=portraitPinch;
+   manualZoom=Math.max(1,Math.min(zoomLimit(),g.z*Math.hypot(a.x-b.x,a.y-b.y)/g.distance));
+   portraitPose.z=manualZoom;portraitPose.x=g.x*manualZoom-(a.x+b.x)/2;portraitPose.y=g.y*manualZoom-(a.y+b.y)/2;renderedZoom=manualZoom;renderPortraitDrag();if(e.cancelable)e.preventDefault();return;
+  }
+ }
+ if(manualDrag?.portrait&&e.pointerId!==manualDrag.id)return;
+ if(!manualDrag||destination)return;
+ const dx=e.clientX-manualDrag.x,dy=e.clientY-manualDrag.y;
+ if(!suppressIslandClick&&Math.hypot(dx,dy)<6)return;
+ suppressIslandClick=true;cameraAnimation?.cancel();
+ if(manualDrag.portrait){
+  if(!landscape.hasPointerCapture(manualDrag.id))landscape.setPointerCapture(manualDrag.id);
+  portraitPose.x=manualDrag.left-dx;portraitPose.y=manualDrag.top-dy;renderPortraitDrag();if(e.cancelable)e.preventDefault();return;
+ }
+ landscape.scrollLeft=manualDrag.left-dx;landscape.scrollTop=manualDrag.top-dy;
+});
+landscape.addEventListener('wheel',e=>{autoFramed=false;if(isPortraitWorld()&&!destination&&portraitPose){e.preventDefault();portraitPose.x+=e.deltaX;portraitPose.y+=e.deltaY;renderPortraitDrag()}},{passive:false});
+landscape.addEventListener('touchstart',()=>autoFramed=false,{passive:true});
+function endWorldPointer(e){portraitPointers.delete(e.pointerId);portraitPinch=null;manualDrag=null;setTimeout(()=>suppressIslandClick=false,0)}
+window.addEventListener('pointerup',endWorldPointer);
+window.addEventListener('pointercancel',endWorldPointer);
+landscape.addEventListener('click',e=>{if(suppressIslandClick){e.preventDefault();e.stopImmediatePropagation();suppressIslandClick=false}},true);
+landscape.addEventListener('keydown',e=>{
+ if(destination||(manualZoom<=1&&!isPortraitWorld())||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+ e.preventDefault();autoFramed=false;const amount=Math.max(50,Math.min(180,landscape.clientWidth*.14));
+ if(isPortraitWorld()&&portraitPose){portraitPose.x+=e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0;portraitPose.y+=e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0;renderPortraitDrag();return}
+ landscape.scrollBy({left:e.key==='ArrowRight'?amount:e.key==='ArrowLeft'?-amount:0,top:e.key==='ArrowDown'?amount:e.key==='ArrowUp'?-amount:0,behavior:'instant'});
+});

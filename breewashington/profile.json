@@ -1,0 +1,15 @@
+{
+  "name": "bree washington",
+  "intro": [
+    "I explore the intersections of media, artificial intelligence, and human flourishing, advocating for a future in which AI is neither demonized nor blindly trusted, but deeply understood. My interests center on AI literacy, human–AI symbiosis, and the reciprocal influence of human and machine intelligence.",
+    "I am equally fascinated by consciousness, 4E cognition (embodied, embedded, enactive, and extended), longevity, and the boundaries of human potential. Through research and creative experimentation, I seek to understand how we might intentionally shape both our technologies and ourselves."
+  ],
+  "cv": {
+    "url": "bree-washington-cv.pdf",
+    "label": "Curriculum vitae",
+    "format": "PDF",
+    "bytes": 125055,
+    "readingCopy": false
+  },
+  "portrait": "bree-washington-portrait.jpeg"
+}
