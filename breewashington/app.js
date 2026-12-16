@@ -10,7 +10,7 @@ function category(key){
  currentCategory=key;
  const intro={
  research:'My research explores the reciprocal relationship between humans and their environments, with particular interest in cognition, consciousness, sensory media, and human flourishing. I am fascinated by how our physical, digital, and technological environments shape the human experience, and how we might intentionally design them to expand human potential.\n\nMy work spans experimental psychology, psychometrics, qualitative health research, and interdisciplinary research proposals.',
- music:'I write as neurocloudy and The Multiverse Mom. Here you can listen to my songs, see their cover art, and explore how I study music through data.',
+ music:'I write songs in many voices as The Multiverse Mom. When I sing through a model of my own voice, I go by neurocloudy.\n\nI got my start in music recently with AI. Now I’m moving into Logic Pro to give my music more of a human touch. I feel like I’ve learned enough to make music with or without AI.',
  digital:'I design interactive spaces that let people choose their own path. Here, you can wander between focuses or go straight to the work through the Portfolio portal.'
  };
  const gallery=projects.filter(p=>p.focuses.includes(key)).map(p=>{
