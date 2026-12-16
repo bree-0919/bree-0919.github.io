@@ -13,7 +13,7 @@ function category(key){
  music:['I write songs as neurocloudy and The Multiverse Mom. I’m interested in what happens when a voice I know as intimately as my own becomes an instrument I can experiment with.','For Merry Christmas Vancouver, I wrote every lyric, used a Suno model of my voice, and sampled the guitar riff from my own “go wild” remix. It was my first time sampling one of my own songs.'],
  digital:['I build interactive websites and make visual work for my music. A cover gives a song a world before the first note plays. A website lets someone move through that world at their own pace.','In this portfolio, I brought those interests together. You can wander between islands or go straight to the work through the Portfolio portal.']
  };
- const links=projects.filter(p=>p.type==='Creative work'&&p.focuses.includes(key)).map(p=>'<p><a class="editorial-index-link" href="'+safe(p.detailUrl)+'">'+safe(p.title)+'</a></p>').join('');
+ const links=projects.filter(p=>(key==='music'&&p.files.some(f=>f.format==='M4A'))||(key==='digital'&&p.slug==='cover-art')).map(p=>'<p><a class="editorial-index-link" href="'+safe(p.detailUrl)+'">'+safe(p.title)+'</a></p>').join('');
  show('<p class="eyebrow">bree washington</p><h2 id="panel-title">'+categories[key].title+'</h2>'+intro[key].map(t=>'<p class="lead">'+safe(t)+'</p>').join('')+links+'<a class="editorial-index-link" href="portfolio-index.html">View portfolio</a>')
 }
 function openProject(id){const p=projects.find(p=>p.id===id);if(p)location.href=p.detailUrl}
