@@ -114,14 +114,15 @@ function cameraTo(key,animate=true){
   const p=places[key];
   let scale=w<650?2.35:2.15, targetX=w*.31, targetY=h*.51;
   if(east){
-   // Fit the 29% wide island in the space beside the reading panel.
+   // Frame the stage and studio themselves, leaving the outer scenery at the edges.
    const short=h<=500&&w>h;
    const edge=short?Math.min(460,w*.54)+12:Math.min(440,w*.43)+w*.04;
    const stacked=w<=650&&!short;
    const available=stacked?w:w-edge;
    targetX=stacked?w/2:edge+available/2;
    targetY=h*(stacked?.19:key==='digital'?.58:.48);
-   scale=Math.min(2.15,available*.90/(baseWidth*.29),h*(stacked?.35:.84)/(baseHeight*.42));
+   scale=stacked?Math.min(2.15,available*.90/(baseWidth*.29),h*.35/(baseHeight*.42))
+    :Math.min(2.3,available/(baseWidth*.246),h*.9/(baseHeight*.42));
   }
   let tx=targetX-baseLeft-p.x*baseWidth*scale;
   let ty=targetY-baseTop-mapWorldY(p.y*725)*scale;
