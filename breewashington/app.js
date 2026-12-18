@@ -104,19 +104,30 @@ function cameraTo(key,animate=true){
  const centerY=(landscape.scrollTop+landscape.clientHeight/2)/oldH;
  const wasAtBottom=landscape.scrollTop>=oldH-landscape.clientHeight-2;
  const {w,h}=measureWorld();
+ const east=key==='music'||key==='digital';
+ panel.classList.toggle('east-island',east);
  if(isPortraitWorld())return portraitCamera(key,oldRect,animate,w,h);
  if(key){
   Object.assign(space.style,{width:w+'px',height:h+'px'});landscape.scrollLeft=0;landscape.scrollTop=0;
   baseLeft=(w-baseWidth)/2;baseTop=h-baseHeight;
   Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:baseLeft+'px',top:baseTop+'px',margin:'0'});
-  const p=places[key],scale=w<650?2.35:2.15;
-  const compactPortrait=w<=1100&&h>w;
-  let tx=(compactPortrait?w*.5:w*.31)-baseLeft-p.x*baseWidth*scale;
-  let ty=h*(compactPortrait?.27:.51)-baseTop-mapWorldY(p.y*725)*scale;
-  // Keep the right-hand artwork behind the entire panel in landscape.
-  if(w>h && (key==='music'||key==='digital')){
-   tx=Math.max(tx,w+2-baseLeft-baseWidth*scale);
-   ty=Math.max(ty,h+2-baseTop-baseHeight*scale);
+  const p=places[key];
+  let scale=w<650?2.35:2.15, targetX=w*.31, targetY=h*.51;
+  if(east){
+   // Fit the 29% wide island in the space beside the reading panel.
+   const short=h<=500&&w>h;
+   const edge=short?Math.min(460,w*.54)+12:Math.min(440,w*.43)+w*.04;
+   const stacked=w<=650&&!short;
+   const available=stacked?w:w-edge;
+   targetX=stacked?w/2:edge+available/2;
+   targetY=h*(stacked?.19:key==='digital'?.58:.48);
+   scale=Math.min(2.15,available*.90/(baseWidth*.29),h*(stacked?.35:.84)/(baseHeight*.42));
+  }
+  let tx=targetX-baseLeft-p.x*baseWidth*scale;
+  let ty=targetY-baseTop-mapWorldY(p.y*725)*scale;
+  if(east){
+   tx=Math.max(tx,w+1-baseLeft-baseWidth*scale);
+   if(key==='digital'&&(w>650||h<=500))ty=Math.max(ty,h*.96-baseTop-baseHeight*scale);
   }
   return transitionBoard(oldRect,`translate(${tx}px,${ty}px) scale(${scale})`,animate);
  }
@@ -156,8 +167,8 @@ function portraitCamera(key,oldRect,animate,w,h){
  Object.assign(sky.style,{top:-artY+'px',left:'0px',width:baseWidth+'px'});
  sky.style.setProperty('--attached-sky-height',(artY+skyJoin*baseWidth/2168+32)+'px');
  if(key){
-  const p=places[key],z=1.25;
-  return transitionBoard(oldRect,`translate(${w*.5-p.x*baseWidth*z}px,${h*.27-mapWorldY(p.y*725)*z}px) scale(${z})`,animate);
+  const p=places[key],east=key==='music'||key==='digital',z=east?Math.min(1.25,w*.92/(baseWidth*.29),h*.34/(baseHeight*.42)):1.25;
+  return transitionBoard(oldRect,`translate(${w*.5-p.x*baseWidth*z}px,${h*(east?.19:.27)-mapWorldY(p.y*725)*z}px) scale(${z})`,animate);
  }
  const previous=portraitPose,z=manualZoom;
  if(!previous||portraitReset){
