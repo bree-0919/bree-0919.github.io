@@ -46,7 +46,7 @@ function about(){const {submissions,contact}=connections('music');
 const profiles=[['LinkedIn','https://www.linkedin.com/in/bree-washington/'],['Instagram','https://www.instagram.com/themultiversemom/'],['TikTok','https://www.tiktok.com/@themultiversemom'],['Facebook','https://www.facebook.com/bree.washington1'],['The Multiverse Mom · Spotify','https://open.spotify.com/artist/1H8w5NXw9XU7cIP9Oi7fWP'],['neurocloudy · Spotify','https://open.spotify.com/artist/6jFRCrz0WOQseFuWKg37Ne']];
 const links=profiles.map(([label,url])=>`<a style="display:inline-block;padding:10px 0;text-decoration:underline;color:#24436b" href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join('');
 currentCategory='about';show(`<p class="eyebrow" style="text-align:center">the girl behind the multiverse mom</p><h2 id="panel-title" style="text-align:center">bree washington</h2><div class="about-editorial"><figure class="bree-portrait"><img src="bree-washington-portrait.webp" alt="Portrait supplied by Bree Washington" width="1284" height="2282"></figure><div><p class="approved-intro">I’m drawn to weird questions about consciousness, longevity, and what it might mean to become superhuman. How far can we deepen our awareness of our bodies and the world around us? I want to use technology and my creative mind to make that feeling of being infinitely connected to the cosmos and each other tangible and productive. I want to study whether those experiences can help us live healthier—and longer—lives.</p><p class="approved-intro">At Washington State University’s ECHO Lab, I work as a research assistant under the guidance of my principal investigator, Dr. Colón. For our paper on Puerto Rican experiences with asthma, I reviewed literature on embodied cognition, life transitions, and overall health and contributed writing about my own experiences with asthma. I’m a co-author on the paper, which Dr. Colón submitted for publication. That work raised a question I want to pursue further. How might knowing our own bodies better shape our health?</p><section aria-label="Creative work" style="border-top:1px solid #20304940;margin-top:24px;padding-top:8px"><p class="approved-intro">I write songs as The Multiverse Mom, release music as neurocloudy, and build interactive spaces like this one. I created an AI twin in my own likeness to represent me across my music and social media.</p><p class="approved-intro">Before I started working with AI, I’d wear myself out trying to bring an idea to life and still feel it wasn’t quite right. Now I use AI across my work, it doesn’t always save time, but I do always successfully bring my visions to life. What I’ve learned is how to describe exactly what I want, consider what comes back, and refine it until it matches what I imagined.</p></section><p><strong>Bookings, creative collaborations, and professional inquiries</strong><br><a style="overflow-wrap:anywhere;color:#24436b;text-decoration:underline;text-underline-offset:3px" href="mailto:themultiversemom@gmail.com">themultiversemom@gmail.com</a></p></div></div><nav aria-label="Social and music profiles" style="display:flex;gap:0 18px;flex-wrap:wrap;margin:18px 0">${links}</nav>${submissions.slice(submissions.indexOf('<details'))}${contact}`)}
-document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>travelTo(b.dataset.category));$('#about').onclick=about;$('#board-about').onclick=()=>travelTo('about');$('#archive').onclick=archive;$('#back').onclick=()=>currentCategory&&categories[currentCategory]?category(currentCategory):archive();$('#close').onclick=()=>exitFocus(true);panel.addEventListener('close',()=>{document.documentElement.classList.remove('portfolio-view','view-open');landscape.inert=false;if(!switchingDestination){returnWorld(overviewOnClose);overviewOnClose=false;const compact=landscape.clientWidth<=1100&&landscape.clientHeight>landscape.clientWidth;(compact?$('#explore-menu'):returnFocus)?.focus({preventScroll:true})}});
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>travelTo(b.dataset.category));$('#about').onclick=about;$('#board-about').onclick=()=>travelTo('about');$('#archive').onclick=()=>travelTo('future');$('#back').onclick=()=>currentCategory&&categories[currentCategory]?category(currentCategory):archive();$('#close').onclick=()=>exitFocus(true);panel.addEventListener('close',()=>{document.documentElement.classList.remove('portfolio-view','view-open');landscape.inert=false;if(!switchingDestination){returnWorld(overviewOnClose);overviewOnClose=false;const compact=landscape.clientWidth<=1100&&landscape.clientHeight>landscape.clientWidth;(compact?$('#explore-menu'):returnFocus)?.focus({preventScroll:true})}});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches;try{paused=paused||localStorage.getItem('bree-still')==='true'}catch{}function applyMotion(){document.documentElement.classList.toggle('paused',paused);$('#motion').textContent=paused?'Enable motion':'Reduce motion';$('#motion').setAttribute('aria-pressed',String(paused))}$('#motion').onclick=()=>{paused=!paused;try{localStorage.setItem('bree-still',String(paused))}catch{}applyMotion()};reduced.addEventListener('change',e=>{if(e.matches){paused=true;applyMotion()}});applyMotion();
 const projectsReady=fetch('projects.json?v=screen117',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(p=>{projects=p}).catch(()=>{$('#load-status').textContent='Project collection could not load. Please refresh.'});
 
@@ -54,7 +54,7 @@ const projectsReady=fetch('projects.json?v=screen117',{cache:'no-cache'}).then(r
 // A guided camera journey keeps artwork and destinations in the same world.
 const landscape=$('.board-scroll'),board=$('.board');
 let manualZoom=1,autoFramed=true,overviewOnClose=false;let destination=null,switchingDestination=false,journeyToken=0,cameraAnimation=null;
-const places={research:{x:.24,y:.38},music:{x:.78,y:.35},digital:{x:.79,y:.76},future:{x:.50,y:.25},about:{x:.49,y:.77}};
+const places={research:{x:.24,y:.38},music:{x:.78,y:.35},digital:{x:.79,y:.76},future:{x:.504,y:.206},about:{x:.49,y:.77}};
 
 const space=$('.camera-space');let baseWidth=0,baseHeight=0,baseTop=0,baseLeft=0,renderedZoom=1;
 
@@ -113,6 +113,12 @@ function cameraTo(key,animate=true){
   Object.assign(board.style,{width:baseWidth+'px',height:baseHeight+'px',left:baseLeft+'px',top:baseTop+'px',margin:'0'});
   const p=places[key];
   let scale=w<650?2.35:2.15, targetX=w*.31, targetY=h*.51;
+  if(key==='future'){
+   // Center the portal sign in the clear space above the wide gallery.
+   targetX=w/2;
+   const room=h<=500&&w>h?84:w<=650?h*.38:Math.min(160,Math.max(84,h*.17))+64;
+   targetY=room*.43;
+  }
   if(east){
    // Frame the stage and studio themselves, leaving the outer scenery at the edges.
    const short=h<=500&&w>h;
@@ -169,7 +175,7 @@ function portraitCamera(key,oldRect,animate,w,h){
  sky.style.setProperty('--attached-sky-height',(artY+skyJoin*baseWidth/2168+32)+'px');
  if(key){
   const p=places[key],east=key==='music'||key==='digital',z=east?Math.min(1.25,w*.92/(baseWidth*.29),h*.34/(baseHeight*.42)):1.25;
-  return transitionBoard(oldRect,`translate(${w*.5-p.x*baseWidth*z}px,${h*(east?.19:.27)-mapWorldY(p.y*725)*z}px) scale(${z})`,animate);
+  return transitionBoard(oldRect,`translate(${w*.5-p.x*baseWidth*z}px,${h*(key==="future"?.17:east?.19:.27)-mapWorldY(p.y*725)*z}px) scale(${z})`,animate);
  }
  const previous=portraitPose,z=manualZoom;
  if(!previous||portraitReset){
